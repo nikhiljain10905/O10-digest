@@ -1,0 +1,15 @@
+# Environment variables & API keys
+.env
+.env.local
+*.env
+
+# Local backups & exported user data
+backup*.json
+export*.json
+local_data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
