@@ -1,0 +1,4208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="O(10) Digest" />
+  <meta name="theme-color" content="#faf9f6" id="metaThemeColor" />
+  <meta name="description" content="O(10) Digest — Daily 10+10 minute reading and learning companion." />
+  <title>O(10) Digest</title>
+  <style>
+    /* ============================================================
+       O(10) Digest — Self-Contained Styles (Zero External CDNs)
+       Themes: Light | Dark | Sepia
+       ============================================================ */
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f2f0eb;
+      --border: #e4e0d8;
+      --border-strong: #cfc9be;
+      --text: #1c1f24;
+      --text-secondary: #4e5662;
+      --text-muted: #767f8c;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-ink: #ffffff;
+      --warm: #b45309;
+      --warm-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --vocab-bg: rgba(37, 99, 235, 0.08);
+      --vocab-underline: rgba(37, 99, 235, 0.55);
+      --vocab-bg-saved: rgba(21, 128, 61, 0.1);
+      --vocab-underline-saved: rgba(21, 128, 61, 0.65);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --reader-size: 18px;
+      --header-h: 58px;
+      --bottom-nav-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111317;
+      --surface: #181b21;
+      --surface-alt: #21252d;
+      --border: #2c313b;
+      --border-strong: #3c4351;
+      --text: #e6e8ec;
+      --text-secondary: #aeb5c0;
+      --text-muted: #7f8794;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-ink: #0f172a;
+      --warm: #fbbf24;
+      --warm-soft: rgba(251, 191, 36, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --vocab-bg: rgba(96, 165, 250, 0.13);
+      --vocab-underline: rgba(96, 165, 250, 0.65);
+      --vocab-bg-saved: rgba(74, 222, 128, 0.13);
+      --vocab-underline-saved: rgba(74, 222, 128, 0.65);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #faf4e6;
+      --surface-alt: #ebe0c6;
+      --border: #d9ccb0;
+      --border-strong: #c4b390;
+      --text: #382c20;
+      --text-secondary: #5c4b3a;
+      --text-muted: #826f5a;
+      --accent: #9a5614;
+      --accent-hover: #7c440e;
+      --accent-soft: rgba(154, 86, 20, 0.1);
+      --accent-ink: #ffffff;
+      --warm: #8a4b08;
+      --warm-soft: rgba(180, 83, 9, 0.14);
+      --success: #2f6f3e;
+      --success-soft: rgba(47, 111, 62, 0.12);
+      --danger: #9f2929;
+      --danger-soft: rgba(159, 41, 41, 0.12);
+      --vocab-bg: rgba(154, 86, 20, 0.1);
+      --vocab-underline: rgba(154, 86, 20, 0.6);
+      --vocab-bg-saved: rgba(47, 111, 62, 0.11);
+      --vocab-underline-saved: rgba(47, 111, 62, 0.65);
+      --shadow-sm: 0 1px 2px rgba(56, 44, 32, 0.06);
+      --shadow-md: 0 8px 24px rgba(56, 44, 32, 0.1);
+      --shadow-lg: 0 16px 40px rgba(56, 44, 32, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1200;
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Desktop navigation */
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Mobile bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+    }
+    .bottom-nav .nav-btn {
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .top-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .app-main { padding-bottom: 64px !important; }
+      .brand-sub { display: block; }
+    }
+    @media (max-width: 767px) {
+      .brand-sub { display: none; }
+      .header-meta .desktop-only { display: none; }
+    }
+
+    /* Main container */
+    .app-main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px calc(var(--bottom-nav-h) + 36px + env(safe-area-inset-bottom));
+    }
+
+    /* Focus mode */
+    body.focus-mode .app-header,
+    body.focus-mode .bottom-nav,
+    body.focus-mode .reader-toolbar,
+    body.focus-mode .slot-header,
+    body.focus-mode .history-strip,
+    body.focus-mode .rotation-strip {
+      display: none !important;
+    }
+    body.focus-mode .app-main {
+      padding-top: 32px;
+      padding-bottom: 96px;
+      max-width: 700px;
+    }
+    .focus-exit-bar {
+      display: none;
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      right: 18px;
+      z-index: 1300;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    body.focus-mode .focus-exit-bar {
+      display: inline-flex;
+    }
+    .focus-exit-bar .divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-strong);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--danger);
+    }
+    .btn-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 7px;
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-neutral {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+    }
+    .tag-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Slot Header */
+    .slot-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .slot-title-group h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .slot-subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Evening rotation strip */
+    .rotation-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+    }
+    .rotation-chip {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 96px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .rotation-chip strong {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .rotation-chip.today {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .rotation-chip.today strong {
+      color: var(--accent);
+    }
+
+    /* History strip */
+    .history-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .history-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    /* Reader Comfort Toolbar */
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .toolbar-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .toolbar-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .toolbar-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 3px;
+    }
+    .font-indicator {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      min-width: 28px;
+      text-align: center;
+    }
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+    .theme-swatches .toolbar-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      min-width: 42px;
+      text-align: center;
+    }
+    .timer-done {
+      color: var(--success) !important;
+    }
+
+    /* Empty / Onboarding State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .empty-state p {
+      margin: 0 auto 20px;
+      max-width: 460px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Banner alert */
+    .banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .banner-error {
+      background: var(--danger-soft);
+      border-color: rgba(185, 28, 28, 0.25);
+      color: var(--danger);
+    }
+    .banner-warn {
+      background: var(--warm-soft);
+      border-color: rgba(180, 83, 9, 0.25);
+      color: var(--warm);
+    }
+    .banner-success {
+      background: var(--success-soft);
+      border-color: rgba(21, 128, 61, 0.25);
+      color: var(--success);
+    }
+    .banner-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Loading skeleton */
+    .loading-card {
+      text-align: center;
+      padding: 44px 24px;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loading-step {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Pre-Read TL;DR Card */
+    .tldr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tldr-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tldr-label span.eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .tldr-en {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .tldr-hinglish {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .tldr-hinglish strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Article Typography */
+    .article-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 600px) {
+      .article-shell { padding: 22px 18px; }
+    }
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article-title {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(25px, 4.2vw, 33px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .article-section {
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .article-section:first-of-type {
+      border-top: none;
+      padding-top: 6px;
+      margin-top: 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .bookmark-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bookmark-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .bookmark-btn.saved {
+      color: var(--warm);
+      background: var(--warm-soft);
+    }
+
+    .section-prose {
+      font-family: var(--font-serif);
+      font-size: var(--reader-size);
+      line-height: 1.78;
+      color: var(--text);
+      margin: 0;
+    }
+    .section-prose p {
+      margin: 0 0 14px;
+    }
+    .section-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Inline vocab highlight */
+    .vocab-term {
+      background: var(--vocab-bg);
+      border-bottom: 2px dotted var(--vocab-underline);
+      border-radius: 3px;
+      padding: 0 2px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .vocab-term:hover,
+    .vocab-term:focus-visible {
+      background: var(--accent-soft);
+      outline: none;
+    }
+    .vocab-term.is-saved {
+      background: var(--vocab-bg-saved);
+      border-bottom-color: var(--vocab-underline-saved);
+    }
+
+    /* Inline Bookmark 1-line note drawer */
+    .note-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--warm-soft);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-box-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .note-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .note-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .note-hint {
+      font-size: 11.5px;
+      color: var(--warm);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Hinglish Breakdown Toggle */
+    .hinglish-details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .hinglish-details summary {
+      list-style: none;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .hinglish-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .hinglish-details summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .hinglish-details[open] summary::after {
+      content: "−";
+    }
+    .hinglish-details[open] summary {
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .hinglish-body {
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Closing Punchline Box */
+    .punchline-box {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-alt));
+      border: 1px solid var(--accent);
+    }
+    .punchline-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .punchline-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: calc(var(--reader-size) + 1px);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Grounded Sources */
+    .sources-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .sources-box h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .sources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sources-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sources-list a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Article Vocab Glossary */
+    .glossary-details {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .glossary-details summary {
+      list-style: none;
+      padding: 13px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .glossary-details summary::-webkit-details-marker { display: none; }
+    .glossary-list {
+      padding: 0 16px 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .glossary-item {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .glossary-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .glossary-word {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .glossary-meanings {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .glossary-ex {
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Feedback Bar */
+    .feedback-bar {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .feedback-bar .label {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .feedback-bar .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .feedback-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fb-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .fb-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .fb-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Quiz Gate & Inline Quiz */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--warm);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .quiz-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .quiz-header h2 {
+      margin: 4px 0 4px;
+      font-size: 19px;
+      font-weight: 750;
+    }
+    .quiz-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .quiz-item {
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .quiz-q {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin: 0 0 11px;
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+    .quiz-opt .opt-letter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .quiz-opt.correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .quiz-opt.wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .quiz-feedback strong {
+      color: var(--text);
+    }
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Vocab Popup (Desktop hover/click) & Bottom Sheet (Mobile) */
+    .vocab-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 1400;
+    }
+    .vocab-backdrop.open {
+      display: block;
+    }
+    .vocab-popover {
+      display: none;
+      position: fixed;
+      z-index: 1500;
+      width: min(350px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+    .vocab-popover.open {
+      display: block;
+    }
+    .vocab-popover.sheet-mode {
+      top: auto !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100% !important;
+      border-radius: 20px 20px 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding: 18px 20px calc(22px + env(safe-area-inset-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .vocab-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .vocab-pop-word {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .vocab-pop-row {
+      margin-bottom: 9px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .vocab-pop-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .vocab-pop-ex {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Word Bank & Notes Tab */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-bottom: 14px;
+    }
+    .subtab-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .subtab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .bank-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 10px;
+    }
+    .bank-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .bank-item-title {
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+    .bank-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Settings Tab */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    .form-help {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--text);
+    }
+    .input-row .text-input {
+      flex: 1;
+      min-width: 190px;
+    }
+    .text-input:focus, .text-area:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+    .settings-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Audio status strip */
+    .tts-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--accent);
+      flex-wrap: wrap;
+    }
+    .tts-strip.visible {
+      display: flex;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + 14px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1600;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+    }
+    @media (min-width: 768px) {
+      .toast-wrap { bottom: 24px; }
+    }
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: fadeToast 0.18s ease-out;
+    }
+    @keyframes fadeToast {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">O(10)</div>
+      <div class="brand-text">
+        <span class="brand-title">O(10) Digest</span>
+        <span class="brand-sub">10m Morning · 10m Evening</span>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <button class="nav-btn active" data-tab="morning" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        Morning (10m)
+      </button>
+      <button class="nav-btn" data-tab="evening" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        Evening (10m)
+      </button>
+      <button class="nav-btn" data-tab="bank" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        Word Bank &amp; Notes
+      </button>
+      <button class="nav-btn" data-tab="settings" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="header-meta">
+      <div class="streak-pill" id="streakPill" title="Daily reading streak">
+        <span aria-hidden="true">🔥</span>
+        <span id="streakCount">0</span>d
+      </div>
+      <button class="icon-btn desktop-only" id="headerThemeBtn" type="button" title="Cycle theme (Light / Dark / Sepia)" aria-label="Cycle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View -->
+  <main class="app-main" id="appMain"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="nav-btn active" data-tab="morning" type="button">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      Morning
+    </button>
+    <button class="nav-btn" data-tab="evening" type="button">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      Evening
+    </button>
+    <button class="nav-btn" data-tab="bank" type="button">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      Bank
+    </button>
+    <button class="nav-btn" data-tab="settings" type="button">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+  </nav>
+
+  <!-- Focus Mode Floating Exit Pill -->
+  <div class="focus-exit-bar" id="focusExitBar">
+    <span class="timer-display" id="focusTimerText">10:00</span>
+    <span class="divider"></span>
+    <button type="button" id="focusExitBtn" style="color:var(--accent);font-weight:600;">Exit Focus</button>
+  </div>
+
+  <!-- Interactive Vocab Popup / Bottom Sheet -->
+  <div class="vocab-backdrop" id="vocabBackdrop"></div>
+  <div class="vocab-popover" id="vocabPopover" role="dialog" aria-modal="false" aria-label="Vocabulary definition"></div>
+
+  <!-- Toast notifications -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- Hidden file input for Import JSON -->
+  <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only" />
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ============================================================
+         Constants & Daily Evening Rotation Schedule
+         ============================================================ */
+      const STORAGE_KEY = "o10_digest_v1";
+      const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+      const DEFAULT_MODEL_OPTIONS = [
+        { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite" },
+        { id: "gemini-flash-lite-latest", label: "gemini-flash-lite-latest" },
+        { id: "gemini-flash-latest", label: "gemini-flash-latest" },
+        { id: "gemini-3.8-flash", label: "gemini-3.8-flash" },
+        { id: "gemini-3-flash-preview", label: "gemini-3-flash-preview" }
+      ];
+      const HN_ALGOLIA_FRONT = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20";
+      const HN_ALGOLIA_SEARCH = "https://hn.algolia.com/api/v1/search_by_date";
+      const TEN_MINUTES_SEC = 600;
+
+      function getGeminiEndpoint() {
+        const model = String(state?.settings?.model || DEFAULT_GEMINI_MODEL).replace(/^models\//, "");
+        return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      }
+
+      const EVENING_SCHEDULE = [
+        {
+          dayIndex: 0, short: "Sun", label: "Sunday",
+          topic: "Weekly Revision (Tough Concepts & Vocab)",
+          tag: "#WeeklyRevision",
+          promptFocus: "Synthesize a high-retention weekly revision lesson that connects tough engineering concepts, sharp communication habits, and recently saved vocabulary words into memorable mental models and comparisons."
+        },
+        {
+          dayIndex: 1, short: "Mon", label: "Monday",
+          topic: "DSA Intuition & Trade-offs",
+          tag: "#DSAIntuition",
+          promptFocus: "Deep intuition behind a core Data Structure or Algorithm (e.g., Fenwick trees vs segment trees, amortized analysis, monotonic stacks, union-find with path compression, LRU cache internals, trie vs hash map). Focus on WHY it works, invariants, time/space trade-offs, and real-world system analogies."
+        },
+        {
+          dayIndex: 2, short: "Tue", label: "Tuesday",
+          topic: "CP Patterns & Mindset",
+          tag: "#CPIntuition",
+          promptFocus: "A high-leverage Competitive Programming pattern and problem-solving mindset (e.g., binary search on the answer, meet-in-the-middle, DP state compression, exchange arguments in greedy, invariant thinking, spotting hidden graph reductions). Walk through the thought process of discovering the trick, not just stating the solution."
+        },
+        {
+          dayIndex: 3, short: "Wed", label: "Wednesday",
+          topic: "Core CS (OS / DBMS / CN)",
+          tag: "#CoreCS",
+          promptFocus: "One foundational Computer Science mechanism across Operating Systems, DBMS, or Computer Networks (e.g., MVCC & write-ahead logging, virtual memory & TLB thrashing, TCP congestion control BBR vs Cubic, B+ tree page splits, epoll vs select/poll, TLS 1.3 handshake). Connect theory directly to production bottlenecks."
+        },
+        {
+          dayIndex: 4, short: "Thu", label: "Thursday",
+          topic: "Tech Interview Communication",
+          tag: "#InterviewTalkingPoint",
+          promptFocus: "Concrete frameworks for articulating technical thinking clearly under interview pressure: clarifying ambiguous requirements, thinking aloud without rambling, explaining trade-offs concisely, structuring system design answers, recovering gracefully when stuck, and sounding composed with senior engineers."
+        },
+        {
+          dayIndex: 5, short: "Fri", label: "Friday",
+          topic: "Networking, Outreach & Stories",
+          tag: "#CareerCapital",
+          promptFocus: "Practical engineering career skills: writing crisp cold outreach messages that actually get replies, building authentic peer/mentor relationships, crafting compelling STAR behavioral stories from ordinary college/project work, and leaving sharp impressions in coffee chats or tech communities."
+        },
+        {
+          dayIndex: 6, short: "Sat", label: "Saturday",
+          topic: "Real-World Engineering Case Study",
+          tag: "#CaseStudy",
+          promptFocus: "A vivid deep-dive into a real-world engineering architecture decision or postmortem lesson (e.g., Discord's migration from MongoDB to Cassandra to ScyllaDB, Cloudflare outage lessons, Slack's Vitess sharding, Stripe's idempotency keys, Git's content-addressable DAG, Uber's H3 spatial index). Focus on constraints, trade-offs, and transferable design heuristics."
+        }
+      ];
+
+      /* Strict Structured JSON Schema for Evening Slot (NO tools enabled) */
+      const EVENING_RESPONSE_SCHEMA = {
+        type: "OBJECT",
+        properties: {
+          title: { type: "STRING" },
+          category: { type: "STRING" },
+          read_time_mins: { type: "INTEGER" },
+          tldr_en: { type: "STRING" },
+          tldr_hinglish: { type: "STRING" },
+          why_it_matters_tag: { type: "STRING" },
+          sections: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                heading: { type: "STRING" },
+                content_en: { type: "STRING" },
+                hinglish_summary: { type: "STRING" }
+              },
+              required: ["heading", "content_en", "hinglish_summary"]
+            }
+          },
+          vocab_words: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                word: { type: "STRING" },
+                meaning_en: { type: "STRING" },
+                meaning_hinglish: { type: "STRING" },
+                usage_example: { type: "STRING" }
+              },
+              required: ["word", "meaning_en", "meaning_hinglish", "usage_example"]
+            }
+          },
+          interview_punchline: { type: "STRING" },
+          quiz_questions: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                question: { type: "STRING" },
+                options: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                correct_index: { type: "INTEGER" },
+                explanation_hinglish: { type: "STRING" }
+              },
+              required: ["question", "options", "correct_index", "explanation_hinglish"]
+            }
+          }
+        },
+        required: [
+          "title", "category", "read_time_mins", "tldr_en", "tldr_hinglish",
+          "why_it_matters_tag", "sections", "vocab_words", "interview_punchline", "quiz_questions"
+        ]
+      };
+
+      /* Strict Structured JSON Schema for Morning Slot (100% Free HN + Gemini path) */
+      const MORNING_RESPONSE_SCHEMA = {
+        type: "OBJECT",
+        properties: {
+          title: { type: "STRING" },
+          category: { type: "STRING" },
+          read_time_mins: { type: "INTEGER" },
+          tldr_en: { type: "STRING" },
+          tldr_hinglish: { type: "STRING" },
+          why_it_matters_tag: { type: "STRING" },
+          sections: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                heading: { type: "STRING" },
+                content_en: { type: "STRING" },
+                hinglish_summary: { type: "STRING" }
+              },
+              required: ["heading", "content_en", "hinglish_summary"]
+            }
+          },
+          vocab_words: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                word: { type: "STRING" },
+                meaning_en: { type: "STRING" },
+                meaning_hinglish: { type: "STRING" },
+                usage_example: { type: "STRING" }
+              },
+              required: ["word", "meaning_en", "meaning_hinglish", "usage_example"]
+            }
+          },
+          interview_punchline: { type: "STRING" }
+        },
+        required: [
+          "title", "category", "read_time_mins", "tldr_en", "tldr_hinglish",
+          "why_it_matters_tag", "sections", "vocab_words", "interview_punchline"
+        ]
+      };
+
+      /* ============================================================
+         Date & Utility Helpers
+         ============================================================ */
+      function getLocalDateStr(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function shiftDateStr(dateStr, deltaDays) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + deltaDays);
+        return getLocalDateStr(dt);
+      }
+
+      function formatDisplayDate(dateStr) {
+        if (!dateStr) return "";
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      }
+
+      function escapeHtml(str) {
+        if (str == null) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegex(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function sanitizeHttpUrl(url) {
+        try {
+          const parsed = new URL(String(url));
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+            return parsed.href;
+          }
+          return "";
+        } catch {
+          return "";
+        }
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function countWords(article) {
+        if (!article || !Array.isArray(article.sections)) return 0;
+        return article.sections.reduce((acc, s) => {
+          const words = String(s.content_en || "").trim().split(/\s+/).filter(Boolean);
+          return acc + words.length;
+        }, 0);
+      }
+
+      function getEveningScheduleForDate(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const dow = new Date(y, m - 1, d).getDay();
+        return EVENING_SCHEDULE.find(x => x.dayIndex === dow) || EVENING_SCHEDULE[0];
+      }
+
+      /* ============================================================
+         Default State & Persistence
+         ============================================================ */
+      function createDefaultState() {
+        return {
+          settings: {
+            apiKey: "",
+            theme: "light",
+            fontSize: 18,
+            customFocus: "",
+            morningSource: "hn_free", // "hn_free" (100% free, no billing) | "grounding" (requires billed Gemini tier)
+            model: DEFAULT_GEMINI_MODEL
+          },
+          streak: {
+            count: 0,
+            lastCompletedDate: null,
+            history: {}
+          },
+          articles: {},
+          vocab: [],
+          bookmarks: [],
+          quizHistory: [],
+          feedbackLog: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          const settings = { ...def.settings, ...(parsed.settings || {}) };
+          // Auto-migrate deprecated Gemini 2.5 models for new API keys
+          if (settings.model === "gemini-2.5-flash" || settings.model === "gemini-2.5-flash-lite" || !settings.model) {
+            settings.model = DEFAULT_GEMINI_MODEL;
+          }
+          return {
+            settings,
+            streak: {
+              ...def.streak,
+              ...(parsed.streak || {}),
+              history: (parsed.streak && parsed.streak.history) || {}
+            },
+            articles: parsed.articles && typeof parsed.articles === "object" ? parsed.articles : {},
+            vocab: Array.isArray(parsed.vocab) ? parsed.vocab : [],
+            bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+            feedbackLog: Array.isArray(parsed.feedbackLog) ? parsed.feedbackLog : []
+          };
+        } catch (err) {
+          console.warn("Could not read localStorage state:", err);
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast("Storage full — export a JSON backup and clear old entries.");
+          console.error(err);
+        }
+      }
+
+      /* ============================================================
+         Runtime App State (Non-persisted UI State)
+         ============================================================ */
+      const state = loadState();
+      const ui = {
+        activeTab: "morning", // "morning" | "evening" | "bank" | "settings"
+        bankSubtab: "words",  // "words" | "notes" | "quizzes"
+        bankSearch: "",
+        selectedMorningDate: getLocalDateStr(),
+        selectedEveningDate: getLocalDateStr(),
+        loadingSlot: null,    // "morning" | "evening" | null
+        loadingMsg: "",
+        errorBySlot: { morning: "", evening: "" },
+        openNoteKey: null,    // `${articleId}:${sectionIndex}`
+        focusMode: false,
+        vocabPinned: false,
+        activeVocabWord: null,
+        activeVocabSource: "",
+        showInlineQuiz: false,
+        timer: {
+          remaining: TEN_MINUTES_SEC,
+          running: false,
+          intervalId: null
+        },
+        tts: {
+          speaking: false,
+          paused: false,
+          rate: 1.0,
+          chunks: [],
+          index: 0,
+          articleId: null
+        },
+        availableModels: null
+      };
+
+      /* ============================================================
+         Toast & Theme / Font Helpers
+         ============================================================ */
+      function showToast(message) {
+        const wrap = document.getElementById("toastWrap");
+        if (!wrap) return;
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = message;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      function applyTheme(theme) {
+        const valid = ["light", "dark", "sepia"].includes(theme) ? theme : "light";
+        state.settings.theme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
+        const colors = { light: "#faf9f6", dark: "#111317", sepia: "#f4ecd8" };
+        const meta = document.getElementById("metaThemeColor");
+        if (meta) meta.setAttribute("content", colors[valid]);
+        saveState();
+      }
+
+      function cycleTheme() {
+        const order = ["light", "sepia", "dark"];
+        const next = order[(order.indexOf(state.settings.theme) + 1) % order.length];
+        applyTheme(next);
+        showToast(`Theme: ${next.charAt(0).toUpperCase() + next.slice(1)}`);
+        render();
+      }
+
+      function applyFontSize(size) {
+        const clamped = Math.max(14, Math.min(26, Number(size) || 18));
+        state.settings.fontSize = clamped;
+        document.documentElement.style.setProperty("--reader-size", `${clamped}px`);
+        saveState();
+      }
+
+      function updateStreakDisplay() {
+        const el = document.getElementById("streakCount");
+        if (el) el.textContent = String(recomputeStreakDisplay());
+      }
+
+      function recomputeStreakDisplay() {
+        const last = state.streak.lastCompletedDate;
+        if (!last) return 0;
+        const today = getLocalDateStr();
+        const yesterday = shiftDateStr(today, -1);
+        if (last === today || last === yesterday) {
+          return state.streak.count || 0;
+        }
+        return 0;
+      }
+
+      function recordCompletionForStreak(slot) {
+        const today = getLocalDateStr();
+        if (!state.streak.history[today]) {
+          state.streak.history[today] = { morningDone: false, eveningDone: false };
+        }
+        if (slot === "morning") state.streak.history[today].morningDone = true;
+        if (slot === "evening") state.streak.history[today].eveningDone = true;
+
+        if (state.streak.lastCompletedDate !== today) {
+          const yesterday = shiftDateStr(today, -1);
+          if (state.streak.lastCompletedDate === yesterday) {
+            state.streak.count = (state.streak.count || 0) + 1;
+          } else {
+            state.streak.count = 1;
+          }
+          state.streak.lastCompletedDate = today;
+        }
+        saveState();
+        updateStreakDisplay();
+      }
+
+      /* ============================================================
+         10-Minute Countdown Timer (with gentle offline chime)
+         ============================================================ */
+      function playTimerChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [523.25, 659.25].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.2 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.2);
+            osc.stop(ctx.currentTime + i * 0.2 + 0.58);
+          });
+        } catch {
+          // AudioContext optional on restricted mobile browsers
+        }
+      }
+
+      function syncTimerUI() {
+        const text = formatMMSS(ui.timer.remaining);
+        const done = ui.timer.remaining === 0;
+        document.querySelectorAll(".js-timer-val, #focusTimerText").forEach(el => {
+          el.textContent = text;
+          el.classList.toggle("timer-done", done);
+        });
+        document.querySelectorAll(".js-timer-toggle").forEach(btn => {
+          btn.title = ui.timer.running ? "Pause 10m timer" : "Start 10m timer";
+          btn.classList.toggle("active", ui.timer.running);
+        });
+      }
+
+      function toggleTimer() {
+        if (ui.timer.running) {
+          clearInterval(ui.timer.intervalId);
+          ui.timer.intervalId = null;
+          ui.timer.running = false;
+        } else {
+          if (ui.timer.remaining <= 0) ui.timer.remaining = TEN_MINUTES_SEC;
+          ui.timer.running = true;
+          ui.timer.intervalId = setInterval(() => {
+            ui.timer.remaining = Math.max(0, ui.timer.remaining - 1);
+            syncTimerUI();
+            if (ui.timer.remaining === 0) {
+              clearInterval(ui.timer.intervalId);
+              ui.timer.intervalId = null;
+              ui.timer.running = false;
+              syncTimerUI();
+              playTimerChime();
+              showToast("10 minutes complete! Nice focused read.");
+            }
+          }, 1000);
+        }
+        syncTimerUI();
+      }
+
+      function resetTimer() {
+        if (ui.timer.intervalId) clearInterval(ui.timer.intervalId);
+        ui.timer.intervalId = null;
+        ui.timer.running = false;
+        ui.timer.remaining = TEN_MINUTES_SEC;
+        syncTimerUI();
+      }
+
+      /* ============================================================
+         Offline Audio Mode — Browser Web Speech API (TTS)
+         ============================================================ */
+      function buildArticleSpeechChunks(article) {
+        const rawParts = [];
+        if (article.title) rawParts.push(article.title);
+        if (article.tldr_en) rawParts.push(`Overview. ${article.tldr_en}`);
+        (article.sections || []).forEach(sec => {
+          if (sec.heading) rawParts.push(sec.heading);
+          if (sec.content_en) rawParts.push(sec.content_en);
+        });
+        if (article.interview_punchline) {
+          rawParts.push(`Use this in real life. ${article.interview_punchline}`);
+        }
+        const chunks = [];
+        rawParts.forEach(part => {
+          const sentences = String(part)
+            .replace(/\s+/g, " ")
+            .trim()
+            .match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+          let buf = "";
+          sentences.forEach(s => {
+            if ((buf + " " + s).length > 210 && buf) {
+              chunks.push(buf.trim());
+              buf = s;
+            } else {
+              buf = buf ? `${buf} ${s}` : s;
+            }
+          });
+          if (buf.trim()) chunks.push(buf.trim());
+        });
+        return chunks;
+      }
+
+      function stopTTS() {
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        ui.tts.speaking = false;
+        ui.tts.paused = false;
+        ui.tts.chunks = [];
+        ui.tts.index = 0;
+        ui.tts.articleId = null;
+        syncTTSUI();
+      }
+
+      function speakNextChunk() {
+        if (!ui.tts.speaking || ui.tts.paused) return;
+        if (ui.tts.index >= ui.tts.chunks.length) {
+          stopTTS();
+          showToast("Finished reading article aloud.");
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(ui.tts.chunks[ui.tts.index]);
+        utter.rate = ui.tts.rate;
+        utter.lang = "en-US";
+        utter.onend = () => {
+          if (!ui.tts.speaking || ui.tts.paused) return;
+          ui.tts.index += 1;
+          syncTTSUI();
+          speakNextChunk();
+        };
+        utter.onerror = (ev) => {
+          if (ev.error === "canceled" || ev.error === "interrupted") return;
+          stopTTS();
+          showToast("Audio playback stopped by browser.");
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      function toggleTTS(article) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Text-to-speech isn't supported in this browser.");
+          return;
+        }
+        if (ui.tts.speaking && ui.tts.articleId === article.id) {
+          if (ui.tts.paused) {
+            ui.tts.paused = false;
+            try { window.speechSynthesis.resume(); } catch {}
+            // Fallback for mobile Safari where resume occasionally stalls
+            if (!window.speechSynthesis.speaking) speakNextChunk();
+          } else {
+            ui.tts.paused = true;
+            try { window.speechSynthesis.pause(); } catch {}
+          }
+          syncTTSUI();
+          return;
+        }
+        stopTTS();
+        const chunks = buildArticleSpeechChunks(article);
+        if (!chunks.length) return;
+        ui.tts.speaking = true;
+        ui.tts.paused = false;
+        ui.tts.chunks = chunks;
+        ui.tts.index = 0;
+        ui.tts.articleId = article.id;
+        syncTTSUI();
+        speakNextChunk();
+      }
+
+      function cycleTTSRate() {
+        const rates = [0.9, 1.0, 1.2, 1.4];
+        ui.tts.rate = rates[(rates.indexOf(ui.tts.rate) + 1) % rates.length];
+        if (ui.tts.speaking && !ui.tts.paused) {
+          try { window.speechSynthesis.cancel(); } catch {}
+          speakNextChunk();
+        }
+        syncTTSUI();
+      }
+
+      function syncTTSUI() {
+        const strip = document.getElementById("ttsStrip");
+        const listenBtn = document.querySelector(".js-tts-toggle");
+        if (listenBtn) {
+          listenBtn.classList.toggle("active", ui.tts.speaking && !ui.tts.paused);
+          const lbl = listenBtn.querySelector(".js-tts-label");
+          if (lbl) {
+            lbl.textContent = ui.tts.speaking
+              ? (ui.tts.paused ? "Resume" : "Pause")
+              : "Listen";
+          }
+        }
+        if (strip) {
+          strip.classList.toggle("visible", ui.tts.speaking);
+          const status = strip.querySelector(".js-tts-status");
+          if (status) {
+            status.textContent = ui.tts.paused
+              ? `Paused · ${ui.tts.index + 1}/${Math.max(1, ui.tts.chunks.length)}`
+              : `Playing · ${ui.tts.index + 1}/${Math.max(1, ui.tts.chunks.length)}`;
+          }
+          const rateBtn = strip.querySelector(".js-tts-rate");
+          if (rateBtn) rateBtn.textContent = `${ui.tts.rate.toFixed(1)}x`;
+        }
+      }
+
+      /* ============================================================
+         Gemini API Prompts, Calibration & Client-Side Parser
+         ============================================================ */
+      function getCalibrationInstruction(slot) {
+        const relevant = state.feedbackLog.filter(f => f.slot === slot).slice(-5);
+        const pool = relevant.length >= 2 ? relevant : state.feedbackLog.slice(-6);
+        if (!pool.length) {
+          return "Depth calibration: balanced clarity and technical rigor suitable for an ambitious software engineering student aiming for strong product/MAANG interviews.";
+        }
+        const counts = { easy: 0, good: 0, tough: 0 };
+        pool.forEach(f => { if (counts[f.rating] !== undefined) counts[f.rating]++; });
+        if (counts.easy >= counts.tough + 2 || (counts.easy >= 2 && counts.tough === 0)) {
+          return "Depth calibration (user rated recent reads EASY): increase technical depth, surface subtler edge cases, non-obvious trade-offs, quantitative complexity/scale numbers, and slightly richer vocabulary.";
+        }
+        if (counts.tough >= counts.easy + 1) {
+          return "Depth calibration (user rated recent reads TOUGH): lead with crystal-clear intuition, concrete everyday analogies before formalism, crisp step-by-step explanations, and reassuring Hinglish summaries.";
+        }
+        return "Depth calibration (user rated recent reads GOOD): maintain this sweet spot of intuitive intuition first, followed by sharp engineering trade-offs.";
+      }
+
+      function getRecentTitles(slot) {
+        return Object.values(state.articles)
+          .filter(a => a && a.slot === slot && a.title && !a.isSample)
+          .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""))
+          .slice(0, 7)
+          .map(a => a.title);
+      }
+
+      function extractJsonObject(rawText) {
+        if (!rawText) throw new Error("Empty response from Gemini.");
+        let cleaned = String(rawText).trim();
+        // Strip leading/trailing markdown code fences if present
+        cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch {}
+        // Find outermost JSON object boundaries
+        const start = cleaned.indexOf("{");
+        const end = cleaned.lastIndexOf("}");
+        if (start === -1 || end === -1 || end <= start) {
+          throw new Error("Could not find a JSON object in the model response.");
+        }
+        let slice = cleaned.slice(start, end + 1);
+        try {
+          return JSON.parse(slice);
+        } catch {
+          // Repair common trailing commas before closing braces/brackets
+          slice = slice.replace(/,\s*([}\]])/g, "$1");
+          return JSON.parse(slice);
+        }
+      }
+
+      function normalizeArticlePayload(data, slot, dateStr, extra = {}) {
+        if (!data || typeof data !== "object") {
+          throw new Error("Invalid article format received.");
+        }
+        const sections = Array.isArray(data.sections)
+          ? data.sections.filter(s => s && (s.heading || s.content_en)).map(s => ({
+              heading: String(s.heading || "Section").trim(),
+              content_en: String(s.content_en || "").trim(),
+              hinglish_summary: String(s.hinglish_summary || "").trim()
+            }))
+          : [];
+        if (!sections.length) {
+          throw new Error("Response did not include article sections.");
+        }
+        const vocab_words = Array.isArray(data.vocab_words)
+          ? data.vocab_words.filter(v => v && v.word).map(v => ({
+              word: String(v.word).trim(),
+              meaning_en: String(v.meaning_en || "").trim(),
+              meaning_hinglish: String(v.meaning_hinglish || "").trim(),
+              usage_example: String(v.usage_example || "").trim()
+            }))
+          : [];
+        const quiz_questions = Array.isArray(data.quiz_questions)
+          ? data.quiz_questions
+              .filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2)
+              .slice(0, 4)
+              .map(q => ({
+                question: String(q.question).trim(),
+                options: q.options.map(o => String(o)),
+                correct_index: Math.max(0, Math.min(q.options.length - 1, Number(q.correct_index) || 0)),
+                explanation_hinglish: String(q.explanation_hinglish || "").trim()
+              }))
+          : [];
+
+        return {
+          id: `${dateStr}_${slot}`,
+          date: dateStr,
+          slot,
+          dayKey: extra.dayKey || null,
+          createdAt: new Date().toISOString(),
+          isSample: Boolean(extra.isSample),
+          title: String(data.title || "Untitled Digest").trim(),
+          category: String(data.category || (slot === "morning" ? "Tech Current Affairs" : "Deep Learning")).trim(),
+          read_time_mins: Number(data.read_time_mins) || 10,
+          tldr_en: String(data.tldr_en || "").trim(),
+          tldr_hinglish: String(data.tldr_hinglish || "").trim(),
+          why_it_matters_tag: String(data.why_it_matters_tag || "#TechAwareness").trim(),
+          sections,
+          vocab_words,
+          interview_punchline: String(data.interview_punchline || "").trim(),
+          quiz_questions,
+          sources: Array.isArray(extra.sources) ? extra.sources : [],
+          feedback: null,
+          completed: false,
+          quizState: {
+            answers: {},
+            submitted: false,
+            score: 0,
+            skippedForDate: null
+          }
+        };
+      }
+
+      async function callGeminiAPI(payload, apiKey) {
+        const res = await fetch(`${getGeminiEndpoint()}?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error && errJson.error.message) {
+              detail = errJson.error.message;
+            }
+          } catch {}
+          throw new Error(`Gemini API error: ${detail}`);
+        }
+        return res.json();
+      }
+
+      /* 100% Free Live Tech News via Hacker News Algolia Public API (No key, no billing, CORS-open) */
+      async function fetchFreeTechNews() {
+        const focus = (state.settings.customFocus || "").trim();
+        const requests = [
+          fetch(HN_ALGOLIA_FRONT).then(r => {
+            if (!r.ok) throw new Error(`HN HTTP ${r.status}`);
+            return r.json();
+          })
+        ];
+        if (focus) {
+          const query = focus.split(",")[0].trim().slice(0, 60);
+          if (query) {
+            const url = `${HN_ALGOLIA_SEARCH}?tags=story&hitsPerPage=8&numericFilters=points>25&query=${encodeURIComponent(query)}`;
+            requests.push(
+              fetch(url).then(r => (r.ok ? r.json() : { hits: [] })).catch(() => ({ hits: [] }))
+            );
+          }
+        }
+        const results = await Promise.allSettled(requests);
+        const seenIds = new Set();
+        const stories = [];
+        results.forEach(res => {
+          if (res.status !== "fulfilled" || !Array.isArray(res.value?.hits)) return;
+          res.value.hits.forEach(h => {
+            if (!h || !h.title || seenIds.has(h.objectID)) return;
+            seenIds.add(h.objectID);
+            const rawUrl = h.url || `https://news.ycombinator.com/item?id=${h.objectID}`;
+            const safeUrl = sanitizeHttpUrl(rawUrl);
+            if (!safeUrl) return;
+            stories.push({
+              title: String(h.title).trim(),
+              uri: safeUrl,
+              hnUrl: `https://news.ycombinator.com/item?id=${encodeURIComponent(h.objectID)}`,
+              points: Number(h.points) || 0,
+              comments: Number(h.num_comments) || 0,
+              createdAt: h.created_at ? String(h.created_at).slice(0, 10) : ""
+            });
+          });
+        });
+        return stories.slice(0, 18);
+      }
+
+      function extractTextFromCandidate(responseJson) {
+        const parts = responseJson?.candidates?.[0]?.content?.parts || [];
+        return parts.map(p => p.text || "").join("\n").trim();
+      }
+
+      function extractGroundingSources(responseJson) {
+        const chunks = responseJson?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+        const seen = new Set();
+        const out = [];
+        chunks.forEach(chunk => {
+          const web = chunk && chunk.web;
+          if (!web || !web.uri) return;
+          const safe = sanitizeHttpUrl(web.uri);
+          if (!safe || seen.has(safe)) return;
+          seen.add(safe);
+          let title = String(web.title || "").trim();
+          if (!title) {
+            try { title = new URL(safe).hostname.replace(/^www\./, ""); } catch { title = "Source"; }
+          }
+          out.push({ title, uri: safe });
+        });
+        return out.slice(0, 8);
+      }
+
+      function buildMorningPrompt(dateStr, regenerateHint, hnStories = null) {
+        const avoid = getRecentTitles("morning");
+        const interest = state.settings.customFocus.trim();
+        const calibration = getCalibrationInstruction("morning");
+
+        if (Array.isArray(hnStories) && hnStories.length > 0) {
+          const digestList = hnStories.map((s, i) =>
+            `${i + 1}. "${s.title}" (${s.points} pts, ${s.comments} comments, ${s.createdAt}) — ${s.uri}`
+          ).join("\n");
+          return [
+            `Today's date is ${dateStr}. Below are LIVE trending stories fetched right now from the Hacker News front page:`,
+            digestList,
+            ``,
+            `Pick the single highest-signal tech, AI, systems engineering, developer tools, or software industry story (or tightly weave 2–3 closely related stories from the list above) and write an engaging ~900–1,100 word morning engineering read (~10 minutes) that sounds like a sharp staff engineer writing a crisp daily briefing — zero fluff, zero clickbait.`,
+            `Stick strictly to facts supported by the headlines and well-established technical background; do NOT invent fake benchmarks, fake version numbers, or fake quotes that aren't verified. Explain the underlying engineering context, architecture trade-offs, and why engineers care.`,
+            interest ? `User interest areas to favor when picking from the list: ${interest}.` : "",
+            avoid.length ? `Do NOT repeat these recently covered topics/titles: ${avoid.join(" | ")}.` : "",
+            regenerateHint ? `Fresh angle requested: pick a distinctly different story from the list than before.` : "",
+            calibration,
+            ``,
+            `CRITICAL VOCABULARY RULE: Include 6-10 genuinely challenging but practically useful English words in "vocab_words", and ensure EVERY word literally appears verbatim (exact spelling) inside at least one section's "content_en" text so my reader app can highlight it inline.`,
+            `CRITICAL HINGLISH RULE: "tldr_hinglish" must be a punchy 1-line Hinglish hook (Roman Hindi + English tech terms). Each section's "hinglish_summary" should explain the section casually in 2-3 clear Hinglish sentences.`,
+            `Include 4 to 5 sections totaling roughly 900-1,100 words across all content_en fields. Use \\n\\n between paragraphs inside content_en. Set "read_time_mins" to 10 and "category" to "Tech Current Affairs".`
+          ].filter(Boolean).join("\n");
+        }
+
+        return [
+          `Today's date is ${dateStr}. Search Google for real, recent, high-signal tech, AI, systems engineering, engineering blog, developer tools, and software industry news from the last few days to 2 weeks.`,
+          `Pick the most compelling story (or tightly woven brief connecting 2-3 related developments) and write an engaging ~1,000-word morning engineering read (~10 minutes) that sounds like a sharp staff engineer writing a crisp daily briefing — zero fluff, zero clickbait.`,
+          interest ? `User interest areas to favor when relevant: ${interest}.` : "",
+          avoid.length ? `Do NOT repeat these recently covered topics/titles: ${avoid.join(" | ")}.` : "",
+          regenerateHint ? `Fresh angle requested: choose a distinctly different story/domain than the previous draft.` : "",
+          calibration,
+          ``,
+          `CRITICAL VOCABULARY RULE: Include 6-10 genuinely challenging but practically useful English words (like "ephemeral", "pragmatic", "mitigate", "bottleneck", "ubiquitous", "amortized", "canonical", "idempotent", "heuristic", etc.) in "vocab_words", and ensure EVERY word in "vocab_words" literally appears verbatim (exact spelling) inside at least one section's "content_en" text so my reader app can highlight it inline.`,
+          `CRITICAL HINGLISH RULE: "tldr_hinglish" must be a punchy 1-line Hinglish hook (Hindi written in Roman script mixed with English tech terms). Each section's "hinglish_summary" should explain the section casually in 2-3 clear Hinglish sentences.`,
+          `CRITICAL OUTPUT RULE: Return ONLY a raw valid JSON object (no markdown fences, no commentary before or after) matching this exact structure:`,
+          `{`,
+          `  "title": "string",`,
+          `  "category": "Tech Current Affairs",`,
+          `  "read_time_mins": 10,`,
+          `  "tldr_en": "crisp 2-3 line pre-read overview",`,
+          `  "tldr_hinglish": "1-line Hinglish hook",`,
+          `  "why_it_matters_tag": "#InterviewTalkingPoint or #TechAwareness or #SystemsDesign",`,
+          `  "sections": [ { "heading": "string", "content_en": "rich multi-paragraph prose separated by \\n\\n", "hinglish_summary": "2-3 casual Hinglish lines" } ],`,
+          `  "vocab_words": [ { "word": "exact word from content_en", "meaning_en": "simple English definition", "meaning_hinglish": "short Hinglish meaning", "usage_example": "natural interview/networking sentence using the word" } ],`,
+          `  "interview_punchline": "1 sharp reusable sentence for interviews, peer chats, or networking"`,
+          `}`,
+          `Include 4 to 5 sections totaling roughly 900-1,100 words across all content_en fields. Do NOT include any raw unescaped newlines inside JSON string values; use \\n\\n for paragraph breaks.`
+        ].filter(Boolean).join("\n");
+      }
+
+      function buildEveningPrompt(dateStr, schedule, regenerateHint) {
+        const avoid = getRecentTitles("evening");
+        const interest = state.settings.customFocus.trim();
+        const calibration = getCalibrationInstruction("evening");
+
+        let sundayContext = "";
+        if (schedule.dayIndex === 0) {
+          const recentWords = state.vocab.slice(0, 10).map(v => `${v.word} (${v.meaning_en})`).join("; ");
+          const toughArticles = Object.values(state.articles)
+            .filter(a => a && !a.isSample && (a.feedback === "tough" || a.feedback === "good"))
+            .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""))
+            .slice(0, 5)
+            .map(a => a.title)
+            .join(" | ");
+          sundayContext = [
+            recentWords ? `Saved vocab words to weave back in naturally if relevant: ${recentWords}.` : "",
+            toughArticles ? `Recent topics to reinforce and connect conceptually: ${toughArticles}.` : ""
+          ].filter(Boolean).join("\n");
+        }
+
+        return [
+          `Today is ${schedule.label}, ${dateStr}.`,
+          `Evening O(10) Deep Learning Track: ${schedule.topic} (${schedule.tag}).`,
+          `Topic direction: ${schedule.promptFocus}`,
+          interest ? `Learner context / interests: ${interest}.` : "",
+          sundayContext,
+          avoid.length ? `Do NOT repeat these recent evening titles: ${avoid.join(" | ")}.` : "",
+          regenerateHint ? `Fresh angle requested: pick a distinctly different subtopic and example than before.` : "",
+          calibration,
+          ``,
+          `Write a vivid, memorable ~900-1,100 word (10-minute) lesson across 4-5 sections using plain prose separated by \\n\\n (avoid markdown tables or excessive bullet dumps inside content_en; keep it deeply readable like a great essay).`,
+          `VOCABULARY RULE: Provide 6-10 sharp, reusable English words in "vocab_words", and make sure EVERY word appears verbatim (exact spelling) inside at least one section's "content_en".`,
+          `HINGLISH RULE: "tldr_hinglish" is a punchy 1-line Hinglish hook (Roman Hindi + English). Each section's "hinglish_summary" is 2-3 clear conversational Hinglish sentences.`,
+          `QUIZ RULE: Generate exactly 4 conceptual MCQs in "quiz_questions" testing genuine understanding/trade-offs (not trivial memorization). Each MCQ has 4 options, 0-based "correct_index", and a crisp Hinglish explanation in "explanation_hinglish".`,
+          `Set "read_time_mins" to 10, "category" to "${schedule.topic}", and "why_it_matters_tag" to "${schedule.tag}" (or a close relevant hashtag).`
+        ].filter(Boolean).join("\n");
+      }
+
+      async function generateSlot(slot, regenerate = false) {
+        const apiKey = (state.settings.apiKey || "").trim();
+        if (!apiKey) {
+          ui.errorBySlot[slot] = "Add your Gemini API key in Settings first.";
+          render();
+          return;
+        }
+        const dateStr = slot === "morning" ? ui.selectedMorningDate : ui.selectedEveningDate;
+        if (regenerate && state.articles[`${dateStr}_${slot}`] && !state.articles[`${dateStr}_${slot}`].isSample) {
+          const ok = confirm("Replace this article with a fresh one? Your saved words stay intact.");
+          if (!ok) return;
+        }
+
+        stopTTS();
+        ui.loadingSlot = slot;
+        ui.errorBySlot[slot] = "";
+        ui.loadingMsg = slot === "morning"
+          ? "Fetching latest tech stories…"
+          : "Preparing today's lesson…";
+        render();
+
+        try {
+          if (slot === "morning") {
+            const useGrounding = state.settings.morningSource === "grounding";
+            if (!useGrounding) {
+              let hnStories = [];
+              try {
+                hnStories = await fetchFreeTechNews();
+              } catch (hnErr) {
+                console.warn("HN fetch failed:", hnErr);
+              }
+              ui.loadingMsg = "Writing morning briefing…";
+              render();
+              const payload = {
+                contents: [{ parts: [{ text: buildMorningPrompt(dateStr, regenerate, hnStories.length ? hnStories : null) }] }],
+                generationConfig: {
+                  temperature: 0.7,
+                  responseMimeType: "application/json",
+                  responseSchema: MORNING_RESPONSE_SCHEMA
+                }
+              };
+              const responseJson = await callGeminiAPI(payload, apiKey);
+              const rawText = extractTextFromCandidate(responseJson);
+              const parsed = extractJsonObject(rawText);
+              const sources = hnStories.slice(0, 6).map(s => ({ title: s.title, uri: s.uri }));
+              const article = normalizeArticlePayload(parsed, "morning", dateStr, { sources });
+              article.sourceMode = hnStories.length ? "Hacker News" : "Gemini";
+              state.articles[article.id] = article;
+              ui.selectedMorningDate = dateStr;
+              saveState();
+              showToast("Morning digest ready!");
+            } else {
+              // Optional billed-tier path: Google Search grounding
+              // Note: Gemini API disallows responseMimeType/responseSchema alongside googleSearch tool.
+              const payload = {
+                contents: [{ parts: [{ text: buildMorningPrompt(dateStr, regenerate, null) }] }],
+                tools: [{ googleSearch: {} }],
+                generationConfig: { temperature: 0.7 }
+              };
+              const responseJson = await callGeminiAPI(payload, apiKey);
+              const rawText = extractTextFromCandidate(responseJson);
+              const parsed = extractJsonObject(rawText);
+              const sources = extractGroundingSources(responseJson);
+              const article = normalizeArticlePayload(parsed, "morning", dateStr, { sources });
+              article.sourceMode = "Google Search Grounding";
+              state.articles[article.id] = article;
+              ui.selectedMorningDate = dateStr;
+              saveState();
+              showToast("Morning Tech Digest ready!");
+            }
+          } else {
+            const schedule = getEveningScheduleForDate(dateStr);
+            const payload = {
+              contents: [{ parts: [{ text: buildEveningPrompt(dateStr, schedule, regenerate) }] }],
+              generationConfig: {
+                temperature: 0.7,
+                responseMimeType: "application/json",
+                responseSchema: EVENING_RESPONSE_SCHEMA
+              }
+            };
+            const responseJson = await callGeminiAPI(payload, apiKey);
+            const rawText = extractTextFromCandidate(responseJson);
+            const parsed = extractJsonObject(rawText);
+            const article = normalizeArticlePayload(parsed, "evening", dateStr, { dayKey: schedule.short });
+            state.articles[article.id] = article;
+            ui.selectedEveningDate = dateStr;
+            ui.showInlineQuiz = false;
+            saveState();
+            showToast(`Evening ${schedule.short} lesson ready!`);
+          }
+          resetTimer();
+        } catch (err) {
+          console.error("Generation failed:", err);
+          const msg = err.message || "Generation failed. Check your API key or connection.";
+          const groundingHint = (slot === "morning" && state.settings.morningSource === "grounding" && /grounding|billing|tier|429|quota|403|not supported|invalid/i.test(msg))
+            ? " Try switching Morning News Source to Hacker News in Settings."
+            : "";
+          ui.errorBySlot[slot] = msg + groundingHint;
+        } finally {
+          ui.loadingSlot = null;
+          ui.loadingMsg = "";
+          render();
+        }
+      }
+
+      /* ============================================================
+         Clearly Labeled Offline Sample Preview (No API key needed)
+         ============================================================ */
+      function loadSampleArticle(slot) {
+        const dateStr = slot === "morning" ? ui.selectedMorningDate : ui.selectedEveningDate;
+        const schedule = getEveningScheduleForDate(dateStr);
+        if (slot === "morning") {
+          state.articles[`${dateStr}_morning`] = normalizeArticlePayload({
+            title: "Preview: Why Engineering Teams Are Re-evaluating Speculative Latency & Local-First Tools",
+            category: "Preview Sample",
+            read_time_mins: 10,
+            tldr_en: "A sample article showing inline vocab popups, Hinglish summaries, TTS audio, bookmarks, notes, and reading themes.",
+            tldr_hinglish: "Ye ek sample preview article hai taaki aap API key se pehle saare features test kar sako!",
+            why_it_matters_tag: "#TechAwareness",
+            sections: [
+              {
+                heading: "The Quiet Shift Toward Pragmatic Latency Budgets",
+                content_en: "Modern software teams often chase eye-catching throughput charts when users actually perceive tail latency first. A pragmatic engineer tracks p95 and p99 response times instead of averages, because one slow dependency can cascade into an entire stalled screen.\n\nBy keeping hot state ephemeral and close to the client, apps feel instantaneous even over unreliable mobile networks. Rather than treating every tap as a blocking network call, resilient architectures apply optimistic updates and reconcile conflicts asynchronously.",
+                hinglish_summary: "Users ko average speed se zyada p95/p99 slow spikes feel hote hain. Pragmatic engineers hot state client ke paas rakhte hain aur optimistic updates use karte hain taaki app mobile network pe bhi instant lage."
+              },
+              {
+                heading: "Observability Without Drowning in Telemetry",
+                content_en: "Adding ubiquitous logging everywhere sounds responsible until incident responders cannot isolate the real bottleneck. High-signal engineering blogs increasingly highlight structured events and canonical log lines: one rich summary record per request that captures latency, retries, and cache outcomes.\n\nThis approach helps mitigate alert fatigue while preserving full forensic depth when something genuinely breaks at 2 AM.",
+                hinglish_summary: "Har jagah blind logs bharne se alert fatigue hota hai. Canonical log lines ka matlab hai har request ke liye ek rich summary record — bottleneck turant pakda jaata hai."
+              }
+            ],
+            vocab_words: [
+              { word: "pragmatic", meaning_en: "Focused on practical, real-world results rather than pure theory.", meaning_hinglish: "Practical aur result-oriented soch", usage_example: "We took a pragmatic approach by shipping SQLite before considering distributed sharding." },
+              { word: "ephemeral", meaning_en: "Lasting for a very short time; temporary.", meaning_hinglish: "Temporary / jo turant khatam ho jaaye", usage_example: "CI runners should stay ephemeral so no stale state leaks between builds." },
+              { word: "ubiquitous", meaning_en: "Present or appearing everywhere.", meaning_hinglish: "Har jagah present / common", usage_example: "Observability dashboards have become ubiquitous across modern backend teams." },
+              { word: "bottleneck", meaning_en: "A point of congestion that limits overall performance.", meaning_hinglish: "Wo step jo poori speed rok raha hai", usage_example: "Profiling revealed that database lock contention was the real bottleneck." },
+              { word: "canonical", meaning_en: "Accepted as the standard or authoritative version.", meaning_hinglish: "Official ya standard format", usage_example: "We emit one canonical log line per API request for fast debugging." },
+              { word: "mitigate", meaning_en: "Make something less severe, serious, or painful.", meaning_hinglish: "Asar ya risk kam karna", usage_example: "Circuit breakers help mitigate cascading failures during downstream outages." }
+            ],
+            interview_punchline: "Average latency hides unhappy users; designing around p99 tail latency and canonical log lines lets small teams debug faster than teams with twice the dashboards."
+          }, "morning", dateStr, { isSample: true });
+        } else {
+          state.articles[`${dateStr}_evening`] = normalizeArticlePayload({
+            title: `Preview (${schedule.short}): The Trade-off Mindset — Hash Maps vs. Tries in Real Systems`,
+            category: "Preview Sample",
+            read_time_mins: 10,
+            tldr_en: "A sample evening lesson with Hinglish summaries, inline vocab popups, and a 4-question recall quiz.",
+            tldr_hinglish: "Sample preview lesson — hash map aur trie ke beech asymptotic vs practical cache trade-off samjho!",
+            why_it_matters_tag: schedule.tag,
+            sections: [
+              {
+                heading: "Why Big-O Alone Can Mislead You",
+                content_en: "On a whiteboard, a trie looks alluring because lookup depends only on key length rather than dataset size. Yet in real hardware, pointer chasing across fragmented nodes destroys CPU cache locality.\n\nA hash map often delivers superior throughput despite occasional resize spikes because contiguous bucket arrays play well with hardware prefetchers. Knowing when theoretical bounds diverge from hardware reality is the hallmark of strong engineering judgment.",
+                hinglish_summary: "Whiteboard pe trie fast lagta hai kyunki wo N pe depend nahi karta. Par real CPU mein scattered pointers cache miss karate hain, isliye hash map ka contiguous memory often jeet jaata hai."
+              },
+              {
+                heading: "When Tries Actually Earn Their Complexity",
+                content_en: "Tries become indispensable when prefix queries dominate your workload — think IDE autocomplete, IP routing tables, or dictionary spellcheckers. Compressing single-child chains into a radix tree helps mitigate memory overhead while keeping prefix traversal clean and deterministic.",
+                hinglish_summary: "Agar prefix search (autocomplete, IP routing) main kaam hai, tab trie shining star hai. Radix tree compression memory waste bhi kaafi mitigate kar deti hai."
+              }
+            ],
+            vocab_words: [
+              { word: "alluring", meaning_en: "Powerfully attractive or tempting.", meaning_hinglish: "Bahut tempting ya attractive lagna", usage_example: "Microservices look alluring early on, but a modular monolith usually ships faster." },
+              { word: "contiguous", meaning_en: "Sharing a common border; stored directly next to each other.", meaning_hinglish: "Lagatar ek ke baad ek memory mein", usage_example: "Arrays beat linked lists in iteration speed because elements sit in contiguous memory." },
+              { word: "diverge", meaning_en: "Separate from another path and become different.", meaning_hinglish: "Alag direction lena / farq padna", usage_example: "Benchmarks often diverge sharply from textbook complexity estimates." },
+              { word: "indispensable", meaning_en: "Absolutely necessary; cannot be skipped.", meaning_hinglish: "Bilkul zaroori", usage_example: "A radix trie is indispensable for low-latency prefix matching in routing engines." },
+              { word: "mitigate", meaning_en: "Reduce the severity or cost of something.", meaning_hinglish: "Problem ya overhead kam karna", usage_example: "Path compression mitigates the memory footprint of sparse tries." },
+              { word: "deterministic", meaning_en: "Always producing the same predictable behavior for a given input.", meaning_hinglish: "Predictable — har baar same result", usage_example: "Tries give deterministic worst-case lookups without hash collision surprises." }
+            ],
+            interview_punchline: "Big-O gives you the ceiling, but cache locality and workload shape decide which data structure actually wins in production.",
+            quiz_questions: [
+              {
+                question: "Why can a hash map outperform a trie in real-world lookup benchmarks even when the trie has predictable O(L) complexity?",
+                options: [
+                  "Hash maps never allocate memory on the heap",
+                  "Pointer chasing across scattered trie nodes hurts CPU cache locality",
+                  "Tries cannot store ASCII strings",
+                  "Hash maps always sort keys automatically"
+                ],
+                correct_index: 1,
+                explanation_hinglish: "Exact! Trie mein har character pe alag node pointer jump karna padta hai (cache miss), jabki hash map contiguous memory use karta hai jo CPU cache ko pasand hai."
+              },
+              {
+                question: "Which workload most clearly justifies paying the extra complexity of a trie or radix tree?",
+                options: [
+                  "Counting exact frequency of unique user IDs",
+                  "Storing append-only logs on disk",
+                  "Fast prefix autocomplete and longest-prefix IP matching",
+                  "Finding the global minimum integer in a stream"
+                ],
+                correct_index: 2,
+                explanation_hinglish: "Prefix queries (jaise autocomplete ya longest-prefix IP routing) hash map se cleanly nahi hote, wahan trie/radix tree best fit hai."
+              },
+              {
+                question: "What problem does a radix tree (compressed trie) directly mitigate?",
+                options: [
+                  "High memory overhead from long chains of single-child nodes",
+                  "Hash collision attacks on SHA-256",
+                  "Network packet loss over UDP",
+                  "Thread deadlocks in database locks"
+                ],
+                correct_index: 0,
+                explanation_hinglish: "Radix tree single-child paths ko merge karke ek edge bana deti hai, jisse wasted nodes aur memory overhead kaafi kam ho jaate hain."
+              },
+              {
+                question: "Which phrase captures a strong engineering attitude toward data-structure trade-offs?",
+                options: [
+                  "Always pick the newest academic structure",
+                  "Use Big-O as the ceiling, then validate with workload shape and hardware behavior",
+                  "Avoid benchmarking because theory never changes",
+                  "Never use hash maps in production"
+                ],
+                correct_index: 1,
+                explanation_hinglish: "Sahi! Big-O asymptotic intuition deta hai, par final decision real workload (prefix vs exact match) aur hardware behavior dekh ke lena chahiye."
+              }
+            ]
+          }, "evening", dateStr, { isSample: true, dayKey: schedule.short });
+        }
+        saveState();
+        showToast("Loaded sample preview.");
+        render();
+      }
+
+      /* ============================================================
+         Inline Vocab Highlighting & Interactive Popup / Bottom Sheet
+         ============================================================ */
+      function isWordSaved(word) {
+        const lower = String(word || "").toLowerCase();
+        return state.vocab.some(v => v.word.toLowerCase() === lower);
+      }
+
+      function toggleSaveWord(vocabObj, article) {
+        const lower = vocabObj.word.toLowerCase();
+        const idx = state.vocab.findIndex(v => v.word.toLowerCase() === lower);
+        if (idx >= 0) {
+          state.vocab.splice(idx, 1);
+          saveState();
+          showToast(`Removed "${vocabObj.word}" from Word Bank.`);
+          return false;
+        }
+        state.vocab.unshift({
+          word: vocabObj.word,
+          meaning_en: vocabObj.meaning_en,
+          meaning_hinglish: vocabObj.meaning_hinglish,
+          usage_example: vocabObj.usage_example,
+          savedAt: new Date().toISOString(),
+          sourceTitle: article ? article.title : "",
+          slot: article ? article.slot : "",
+          date: article ? article.date : getLocalDateStr()
+        });
+        saveState();
+        showToast(`Saved "${vocabObj.word}" to Word Bank!`);
+        return true;
+      }
+
+      function renderParagraphsWithVocab(contentEn, vocabWords) {
+        const paragraphs = String(contentEn || "").split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+        const list = Array.isArray(vocabWords)
+          ? vocabWords.filter(v => v && v.word && v.word.trim().length >= 2)
+          : [];
+        if (!list.length) {
+          return paragraphs.map(p => `<p>${escapeHtml(p).replace(/\n/g, "<br/>")}</p>`).join("");
+        }
+
+        const lookup = new Map();
+        list.forEach(v => lookup.set(v.word.trim().toLowerCase(), v));
+        // Longest words first to avoid partial shadowing
+        const sortedWords = Array.from(lookup.keys()).sort((a, b) => b.length - a.length);
+        const pattern = new RegExp(`(?<![A-Za-z0-9])(${sortedWords.map(escapeRegex).join("|")})(?![A-Za-z0-9])`, "gi");
+
+        return paragraphs.map(p => {
+          let result = "";
+          let lastIdx = 0;
+          pattern.lastIndex = 0;
+          let match;
+          while ((match = pattern.exec(p)) !== null) {
+            result += escapeHtml(p.slice(lastIdx, match.index)).replace(/\n/g, "<br/>");
+            const matchedText = match[0];
+            const key = matchedText.toLowerCase();
+            const savedClass = isWordSaved(key) ? " is-saved" : "";
+            result += `<span class="vocab-term${savedClass}" role="button" tabindex="0" data-vocab="${escapeHtml(key)}">${escapeHtml(matchedText)}</span>`;
+            lastIdx = match.index + matchedText.length;
+          }
+          result += escapeHtml(p.slice(lastIdx)).replace(/\n/g, "<br/>");
+          return `<p>${result}</p>`;
+        }).join("");
+      }
+
+      function isMobileViewport() {
+        return window.matchMedia("(max-width: 767px)").matches;
+      }
+
+      function openVocabPopup(targetEl, vocabObj, article, pin = false) {
+        const pop = document.getElementById("vocabPopover");
+        const backdrop = document.getElementById("vocabBackdrop");
+        if (!pop || !vocabObj) return;
+
+        ui.activeVocabWord = vocabObj;
+        ui.activeVocabSource = article ? article.id : "";
+        ui.vocabPinned = pin;
+        const saved = isWordSaved(vocabObj.word);
+        const mobileSheet = isMobileViewport() && pin;
+
+        pop.innerHTML = `
+          <div class="vocab-pop-head">
+            <span class="vocab-pop-word">${escapeHtml(vocabObj.word)}</span>
+            <button type="button" class="icon-btn" id="closeVocabPop" aria-label="Close dictionary popup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="vocab-pop-row">
+            <span class="vocab-pop-label">Simple English</span>
+            <div>${escapeHtml(vocabObj.meaning_en)}</div>
+          </div>
+          <div class="vocab-pop-row">
+            <span class="vocab-pop-label">Hinglish Meaning</span>
+            <div>${escapeHtml(vocabObj.meaning_hinglish)}</div>
+          </div>
+          <div class="vocab-pop-ex">
+            <span class="vocab-pop-label" style="font-style:normal;">Use it in real life</span>
+            “${escapeHtml(vocabObj.usage_example)}”
+          </div>
+          <button type="button" class="btn ${saved ? "btn-success" : "btn-primary"} btn-sm" id="popSaveWordBtn" style="width:100%;">
+            ${saved ? "✓ Saved in Word Bank (Click to Remove)" : "+ Save Word"}
+          </button>
+        `;
+
+        pop.classList.toggle("sheet-mode", mobileSheet);
+        pop.classList.add("open");
+        backdrop.classList.toggle("open", mobileSheet);
+
+        if (!mobileSheet && targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          const popRect = pop.getBoundingClientRect();
+          let top = rect.bottom + 8;
+          let left = rect.left + rect.width / 2 - popRect.width / 2;
+          if (top + popRect.height > window.innerHeight - 12) {
+            top = Math.max(12, rect.top - popRect.height - 8);
+          }
+          left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+          pop.style.top = `${top}px`;
+          pop.style.left = `${left}px`;
+        }
+
+        document.getElementById("closeVocabPop")?.addEventListener("click", closeVocabPopup);
+        document.getElementById("popSaveWordBtn")?.addEventListener("click", () => {
+          const nowSaved = toggleSaveWord(vocabObj, article);
+          const btn = document.getElementById("popSaveWordBtn");
+          if (btn) {
+            btn.className = `btn ${nowSaved ? "btn-success" : "btn-primary"} btn-sm`;
+            btn.textContent = nowSaved ? "✓ Saved in Word Bank (Click to Remove)" : "+ Save Word";
+          }
+          // Update inline term styling without losing scroll position
+          document.querySelectorAll(`.vocab-term[data-vocab="${CSS.escape(vocabObj.word.toLowerCase())}"]`)
+            .forEach(el => el.classList.toggle("is-saved", nowSaved));
+        });
+      }
+
+      function closeVocabPopup() {
+        ui.vocabPinned = false;
+        ui.activeVocabWord = null;
+        document.getElementById("vocabPopover")?.classList.remove("open", "sheet-mode");
+        document.getElementById("vocabBackdrop")?.classList.remove("open");
+      }
+
+      /* ============================================================
+         Bookmarks & 1-Line Notes Helpers
+         ============================================================ */
+      function getBookmark(articleId, sectionIndex) {
+        return state.bookmarks.find(b => b.articleId === articleId && b.sectionIndex === sectionIndex) || null;
+      }
+
+      function toggleBookmark(article, sectionIndex) {
+        const existingIdx = state.bookmarks.findIndex(
+          b => b.articleId === article.id && b.sectionIndex === sectionIndex
+        );
+        const key = `${article.id}:${sectionIndex}`;
+        if (existingIdx >= 0) {
+          // If note drawer is closed, open it instead of silently deleting when a note exists
+          if (ui.openNoteKey !== key && state.bookmarks[existingIdx].note) {
+            ui.openNoteKey = key;
+            render();
+            return;
+          }
+          state.bookmarks.splice(existingIdx, 1);
+          if (ui.openNoteKey === key) ui.openNoteKey = null;
+          saveState();
+          showToast("Bookmark removed.");
+        } else {
+          const sec = article.sections[sectionIndex];
+          state.bookmarks.unshift({
+            id: `bm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            articleId: article.id,
+            date: article.date,
+            slot: article.slot,
+            articleTitle: article.title,
+            sectionIndex,
+            heading: sec.heading,
+            contentSnippet: String(sec.content_en || "").slice(0, 140),
+            note: "",
+            createdAt: new Date().toISOString()
+          });
+          ui.openNoteKey = key;
+          saveState();
+          showToast("Section bookmarked! Add a 1-line note if you like.");
+        }
+        render();
+      }
+
+      /* ============================================================
+         Yesterday's Evening Quiz Gate Logic
+         ============================================================ */
+      function getPendingQuizGateArticle() {
+        const today = ui.selectedEveningDate;
+        const candidates = Object.values(state.articles)
+          .filter(a => a && a.slot === "evening" && a.date < today && Array.isArray(a.quiz_questions) && a.quiz_questions.length > 0)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        if (!candidates.length) return null;
+        const prev = candidates[0];
+        const qs = prev.quizState || { submitted: false, skippedForDate: null, answers: {} };
+        if (qs.submitted || qs.skippedForDate === today) return null;
+        return prev;
+      }
+
+      function renderQuizCard(article, isGate) {
+        if (!article.quizState) {
+          article.quizState = { answers: {}, submitted: false, score: 0, skippedForDate: null };
+        }
+        const qs = article.quizState;
+        const total = article.quiz_questions.length;
+        const answeredCount = Object.keys(qs.answers || {}).length;
+        const correctCount = article.quiz_questions.reduce((acc, q, i) => {
+          return acc + (qs.answers[i] === q.correct_index ? 1 : 0);
+        }, 0);
+
+        const itemsHtml = article.quiz_questions.map((q, qi) => {
+          const picked = qs.answers[qi];
+          const isAnswered = picked !== undefined;
+          const optsHtml = q.options.map((opt, oi) => {
+            const letters = ["A", "B", "C", "D"];
+            let cls = "quiz-opt";
+            if (isAnswered) {
+              if (oi === q.correct_index) cls += " correct";
+              else if (oi === picked) cls += " wrong";
+            }
+            return `
+              <button type="button" class="${cls} js-quiz-opt" data-article-id="${escapeHtml(article.id)}" data-qi="${qi}" data-oi="${oi}" ${isAnswered ? "disabled" : ""}>
+                <span class="opt-letter">${letters[oi] || oi + 1}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join("");
+
+          const fbHtml = isAnswered ? `
+            <div class="quiz-feedback">
+              <strong>${picked === q.correct_index ? "Sahi! ✓" : "Not quite —"}</strong>
+              ${escapeHtml(q.explanation_hinglish)}
+            </div>
+          ` : "";
+
+          return `
+            <div class="quiz-item">
+              <p class="quiz-q">${qi + 1}. ${escapeHtml(q.question)}</p>
+              <div class="quiz-options">${optsHtml}</div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="quiz-card" aria-label="${isGate ? "Evening Quiz Gate" : "Recall Quiz"}">
+            <div class="quiz-header">
+              <div>
+                <span class="tag tag-warm">${isGate ? "Quick Recall Gate" : "Self-Check Quiz"} · ${escapeHtml(formatDisplayDate(article.date))}</span>
+                <h2>${isGate ? "Unlock Today's Evening Read" : "Test Your Retention (4 MCQs)"}</h2>
+                <p>From: <strong>${escapeHtml(article.title)}</strong></p>
+              </div>
+              ${isGate ? `<button type="button" class="btn btn-ghost btn-sm js-skip-gate" data-article-id="${escapeHtml(article.id)}">Skip for now</button>` : ""}
+            </div>
+
+            ${itemsHtml}
+
+            <div class="quiz-footer">
+              <div style="font-size:13.5px;font-weight:600;color:${answeredCount === total ? "var(--success)" : "var(--text-secondary)"};">
+                Score: ${correctCount} / ${total} (${answeredCount}/${total} answered)
+              </div>
+              ${isGate && answeredCount === total ? `
+                <button type="button" class="btn btn-primary js-unlock-evening" data-article-id="${escapeHtml(article.id)}">
+                  Unlock Today's Read →
+                </button>
+              ` : ""}
+              ${!isGate && qs.submitted ? `<span class="tag tag-success">Score saved to history</span>` : ""}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ============================================================
+         View Renderers
+         ============================================================ */
+      function renderReaderToolbar(article) {
+        const theme = state.settings.theme;
+        return `
+          <div class="reader-toolbar" aria-label="Reader comfort controls">
+            <div class="toolbar-group">
+              <button type="button" class="toolbar-btn js-font-dec" title="Decrease font size" aria-label="Decrease font size">A−</button>
+              <span class="font-indicator">${state.settings.fontSize}</span>
+              <button type="button" class="toolbar-btn js-font-inc" title="Increase font size" aria-label="Increase font size">A+</button>
+              <span class="toolbar-sep"></span>
+              <div class="theme-swatches" role="group" aria-label="Reading theme">
+                <button type="button" class="toolbar-btn js-theme-set ${theme === "light" ? "active" : ""}" data-theme="light">Light</button>
+                <button type="button" class="toolbar-btn js-theme-set ${theme === "sepia" ? "active" : ""}" data-theme="sepia">Sepia</button>
+                <button type="button" class="toolbar-btn js-theme-set ${theme === "dark" ? "active" : ""}" data-theme="dark">Dark</button>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <button type="button" class="toolbar-btn js-timer-toggle ${ui.timer.running ? "active" : ""}" title="${ui.timer.running ? "Pause timer" : "Start 10m countdown timer"}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+                <span class="timer-display js-timer-val ${ui.timer.remaining === 0 ? "timer-done" : ""}">${formatMMSS(ui.timer.remaining)}</span>
+              </button>
+              <button type="button" class="toolbar-btn js-timer-reset" title="Reset 10m timer" aria-label="Reset timer">↺</button>
+              ${article ? `
+                <span class="toolbar-sep"></span>
+                <button type="button" class="toolbar-btn js-tts-toggle ${ui.tts.speaking && !ui.tts.paused ? "active" : ""}" title="Listen offline with built-in browser TTS">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span class="js-tts-label">${ui.tts.speaking ? (ui.tts.paused ? "Resume" : "Pause") : "Listen"}</span>
+                </button>
+                <button type="button" class="toolbar-btn js-focus-toggle" title="Distraction-Free Focus Mode">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  Focus
+                </button>
+              ` : ""}
+            </div>
+          </div>
+          ${article ? `
+            <div class="tts-strip ${ui.tts.speaking ? "visible" : ""}" id="ttsStrip">
+              <span class="js-tts-status">Playing offline TTS…</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button type="button" class="btn btn-secondary btn-sm js-tts-rate">${ui.tts.rate.toFixed(1)}x</button>
+                <button type="button" class="btn btn-danger btn-sm js-tts-stop">Stop</button>
+              </div>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      function renderArticle(article) {
+        const words = countWords(article);
+        const sectionsHtml = (article.sections || []).map((sec, idx) => {
+          const bm = getBookmark(article.id, idx);
+          const noteKey = `${article.id}:${idx}`;
+          const showNote = ui.openNoteKey === noteKey;
+          return `
+            <section class="article-section">
+              <div class="section-head">
+                <h2>${escapeHtml(sec.heading)}</h2>
+                <button type="button" class="bookmark-btn ${bm ? "saved" : ""} js-bm-toggle" data-article-id="${escapeHtml(article.id)}" data-idx="${idx}" title="${bm ? "Edit bookmark / note" : "Bookmark section & add note"}" aria-label="Bookmark section">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="${bm ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+
+              <div class="section-prose">
+                ${renderParagraphsWithVocab(sec.content_en, article.vocab_words)}
+              </div>
+
+              ${showNote && bm ? `
+                <div class="note-box">
+                  <div class="note-hint">
+                    <span>Bookmarked · 1-Line Personal Note</span>
+                    <button type="button" class="js-bm-remove" data-article-id="${escapeHtml(article.id)}" data-idx="${idx}" style="color:var(--danger);font-size:11.5px;">Remove bookmark</button>
+                  </div>
+                  <div class="note-box-row">
+                    <input type="text" class="note-input js-note-input" data-article-id="${escapeHtml(article.id)}" data-idx="${idx}" value="${escapeHtml(bm.note || "")}" placeholder="Write a sharp 1-line takeaway…" maxlength="220" />
+                    <button type="button" class="btn btn-primary btn-sm js-note-save" data-article-id="${escapeHtml(article.id)}" data-idx="${idx}">Save</button>
+                  </div>
+                </div>
+              ` : (bm && bm.note ? `
+                <div class="note-box" style="padding:8px 11px;">
+                  <div class="note-hint">
+                    <span style="font-weight:500;color:var(--text);">Note: ${escapeHtml(bm.note)}</span>
+                    <button type="button" class="js-note-edit" data-key="${escapeHtml(noteKey)}" style="color:var(--accent);font-size:11.5px;">Edit</button>
+                  </div>
+                </div>
+              ` : "")}
+
+              ${sec.hinglish_summary ? `
+                <details class="hinglish-details">
+                  <summary>Samjho easily (Hinglish)</summary>
+                  <div class="hinglish-body">${escapeHtml(sec.hinglish_summary)}</div>
+                </details>
+              ` : ""}
+            </section>
+          `;
+        }).join("");
+
+        const sourcesHtml = Array.isArray(article.sources) && article.sources.length ? `
+          <div class="sources-box">
+            <h3>Sources</h3>
+            <ul class="sources-list">
+              ${article.sources.map(s => {
+                const safe = sanitizeHttpUrl(s.uri);
+                if (!safe) return "";
+                return `<li><a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || safe)} ↗</a></li>`;
+              }).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        const glossaryHtml = Array.isArray(article.vocab_words) && article.vocab_words.length ? `
+          <details class="glossary-details">
+            <summary>
+              <span>Vocabulary Glossary (${article.vocab_words.length} highlighted words)</span>
+              <span style="font-size:12px;color:var(--text-muted);font-weight:500;">Tap to expand</span>
+            </summary>
+            <div class="glossary-list">
+              ${article.vocab_words.map(v => {
+                const saved = isWordSaved(v.word);
+                return `
+                  <div class="glossary-item">
+                    <div class="glossary-item-top">
+                      <span class="glossary-word">${escapeHtml(v.word)}</span>
+                      <button type="button" class="btn ${saved ? "btn-success" : "btn-secondary"} btn-sm js-glossary-save" data-article-id="${escapeHtml(article.id)}" data-word="${escapeHtml(v.word)}">
+                        ${saved ? "✓ Saved" : "+ Save"}
+                      </button>
+                    </div>
+                    <div class="glossary-meanings"><strong>EN:</strong> ${escapeHtml(v.meaning_en)} · <strong>Hinglish:</strong> ${escapeHtml(v.meaning_hinglish)}</div>
+                    <div class="glossary-ex">“${escapeHtml(v.usage_example)}”</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </details>
+        ` : "";
+
+        const fbButtons = ["easy", "good", "tough"].map(level => {
+          const labels = { easy: "Easy", good: "Good", tough: "Tough" };
+          return `<button type="button" class="fb-btn ${article.feedback === level ? "selected" : ""} js-feedback" data-article-id="${escapeHtml(article.id)}" data-rating="${level}">${labels[level]}</button>`;
+        }).join("");
+
+        const inlineQuizHtml = article.slot === "evening" && Array.isArray(article.quiz_questions) && article.quiz_questions.length
+          ? (ui.showInlineQuiz
+              ? `<div style="margin-top:20px;">${renderQuizCard(article, false)}</div>`
+              : `<div style="margin-top:16px;text-align:center;">
+                  <button type="button" class="btn btn-secondary js-toggle-inline-quiz">
+                    Practice Today's 4-Question Quiz
+                  </button>
+                 </div>`)
+          : "";
+
+        return `
+          ${article.isSample ? `
+            <div class="banner banner-warn">
+              <div class="banner-body">
+                <strong>Sample preview.</strong> Click <strong>Regenerate</strong> after adding your API key.
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Pre-Read TL;DR Card ("What You'll Get") -->
+          <section class="tldr-card" aria-label="Pre-read summary">
+            <div class="tldr-label">
+              <span class="eyebrow">What You'll Get · Pre-Read TL;DR</span>
+              <span class="tag">${escapeHtml(article.why_it_matters_tag)}</span>
+            </div>
+            <p class="tldr-en">${escapeHtml(article.tldr_en)}</p>
+            <p class="tldr-hinglish"><strong>Hinglish hook:</strong> ${escapeHtml(article.tldr_hinglish)}</p>
+          </section>
+
+          <article class="article-shell" id="activeArticle" data-article-id="${escapeHtml(article.id)}">
+            <div class="article-meta">
+              <span class="tag tag-neutral">${escapeHtml(article.category)}</span>
+              <span>•</span>
+              <span>${article.read_time_mins || 10} min read (~${words} words)</span>
+              <span>•</span>
+              <span>${escapeHtml(formatDisplayDate(article.date))}</span>
+              ${article.completed ? `<span class="tag tag-success">✓ Done</span>` : ""}
+            </div>
+            <h1 class="article-title">${escapeHtml(article.title)}</h1>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:-10px 0 18px;">
+              Tip: Underlined words are interactive — ${isMobileViewport() ? "tap" : "hover or click"} any word for its English + Hinglish meaning.
+            </p>
+
+            ${sectionsHtml}
+
+            <!-- Closing Punchline Box -->
+            ${article.interview_punchline ? `
+              <section class="punchline-box" aria-label="Use this in real life">
+                <div class="punchline-eyebrow">
+                  <span>Use This in Real Life</span>
+                  <button type="button" class="btn btn-secondary btn-sm js-copy-punchline" data-text="${escapeHtml(article.interview_punchline)}">Copy</button>
+                </div>
+                <p class="punchline-text">“${escapeHtml(article.interview_punchline)}”</p>
+              </section>
+            ` : ""}
+
+            ${sourcesHtml}
+          </article>
+
+          ${glossaryHtml}
+
+          <!-- 1-Tap Completion Feedback -->
+          <div class="feedback-bar">
+            <div>
+              <div class="label">${article.completed ? "Completed! How did this read feel?" : "Mark done & calibrate future depth"}</div>
+              <div class="sub">1 tap updates your streak and tunes upcoming Gemini prompts.</div>
+            </div>
+            <div class="feedback-btns">${fbButtons}</div>
+          </div>
+
+          ${inlineQuizHtml}
+        `;
+      }
+
+      function renderSlotHistory(slot, selectedDate) {
+        const list = Object.values(state.articles)
+          .filter(a => a && a.slot === slot)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        if (list.length <= 1 && (!list.length || list[0].date === selectedDate)) {
+          return "";
+        }
+        return `
+          <div class="history-strip">
+            <span>Saved offline (${list.length}):</span>
+            <select class="history-select js-history-select" data-slot="${slot}" aria-label="Select saved article date">
+              ${!list.some(a => a.date === getLocalDateStr()) ? `<option value="${getLocalDateStr()}" ${selectedDate === getLocalDateStr() ? "selected" : ""}>Today — ${escapeHtml(formatDisplayDate(getLocalDateStr()))} (Not generated)</option>` : ""}
+              ${list.map(a => `
+                <option value="${escapeHtml(a.date)}" ${selectedDate === a.date ? "selected" : ""}>
+                  ${escapeHtml(formatDisplayDate(a.date))} — ${escapeHtml(a.title.slice(0, 48))}${a.title.length > 48 ? "…" : ""}
+                </option>
+              `).join("")}
+            </select>
+          </div>
+        `;
+      }
+
+      function renderMorningOrEvening(slot) {
+        const isMorning = slot === "morning";
+        const selectedDate = isMorning ? ui.selectedMorningDate : ui.selectedEveningDate;
+        const schedule = !isMorning ? getEveningScheduleForDate(selectedDate) : null;
+        const article = state.articles[`${selectedDate}_${slot}`] || null;
+        const err = ui.errorBySlot[slot];
+        const isLoading = ui.loadingSlot === slot;
+
+        const headerHtml = `
+          <div class="slot-header">
+            <div class="slot-title-group">
+              <h1>${isMorning ? "Morning Tech Current Affairs" : `Evening Deep Learning · ${escapeHtml(schedule.short)}`}</h1>
+              <p class="slot-subtitle">
+                ${isMorning
+                  ? `${escapeHtml(formatDisplayDate(selectedDate))} · ~1,000 words`
+                  : `${escapeHtml(formatDisplayDate(selectedDate))} · ${escapeHtml(schedule.topic)}`}
+              </p>
+            </div>
+            <div class="slot-actions">
+              ${article ? `
+                <button type="button" class="btn btn-secondary btn-sm js-generate" data-slot="${slot}" data-regen="1" ${isLoading ? "disabled" : ""}>
+                  ↻ Regenerate
+                </button>
+              ` : `
+                <button type="button" class="btn btn-primary btn-sm js-generate" data-slot="${slot}" data-regen="0" ${isLoading ? "disabled" : ""}>
+                  Generate Today's Read
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+
+        const rotationHtml = !isMorning ? `
+          <div class="rotation-strip" aria-label="Weekly evening rotation">
+            ${[1, 2, 3, 4, 5, 6, 0].map(dow => {
+              const s = EVENING_SCHEDULE.find(x => x.dayIndex === dow);
+              const isToday = schedule && schedule.dayIndex === dow;
+              return `
+                <div class="rotation-chip ${isToday ? "today" : ""}">
+                  <strong>${s.short}</strong>
+                  <span>${escapeHtml(s.topic.split(" (")[0])}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : "";
+
+        const errorHtml = err ? `
+          <div class="banner banner-error">
+            <div class="banner-body">
+              <strong>Couldn't generate digest:</strong> ${escapeHtml(err)}
+              ${!state.settings.apiKey ? ` <button type="button" class="js-go-tab" data-tab="settings" style="text-decoration:underline;font-weight:700;">Open Settings →</button>` : ""}
+            </div>
+          </div>
+        ` : "";
+
+        // Evening Quiz Gate check (only when viewing today's Evening slot and not loading)
+        const gateArticle = (!isMorning && !isLoading) ? getPendingQuizGateArticle() : null;
+        if (gateArticle) {
+          return `
+            ${headerHtml}
+            ${rotationHtml}
+            ${renderSlotHistory(slot, selectedDate)}
+            ${errorHtml}
+            ${renderQuizCard(gateArticle, true)}
+            <div class="card" style="text-align:center;padding:24px;">
+              <p style="margin:0;color:var(--text-secondary);font-size:14px;">
+                Answer yesterday's 4 quick questions above to unlock today's Evening read — or tap <strong>Skip for now</strong>.
+              </p>
+            </div>
+          `;
+        }
+
+        let bodyHtml = "";
+        if (isLoading) {
+          bodyHtml = `
+            <div class="card loading-card">
+              <div class="spinner" aria-hidden="true"></div>
+              <strong>Generating your 10-minute ${isMorning ? "Morning" : "Evening"} digest…</strong>
+              <div class="loading-step">${escapeHtml(ui.loadingMsg)}</div>
+            </div>
+          `;
+        } else if (article) {
+          bodyHtml = renderArticle(article);
+        } else {
+          const hasKey = Boolean((state.settings.apiKey || "").trim());
+          bodyHtml = `
+            <div class="card empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                ${isMorning
+                  ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>`
+                  : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`}
+              </div>
+              <h2>${isMorning ? "Ready for your 10-minute morning briefing?" : `Ready for ${escapeHtml(schedule.label)}'s deep dive?`}</h2>
+              <p>
+                ${hasKey
+                  ? (isMorning
+                      ? "Generate today's 10-minute briefing on the latest tech, AI, and engineering stories."
+                      : `Today's topic: <strong>${escapeHtml(schedule.topic)}</strong>.`)
+                  : "Add your Gemini API key in Settings to get started."}
+              </p>
+              <div class="empty-actions">
+                ${hasKey
+                  ? `<button type="button" class="btn btn-primary js-generate" data-slot="${slot}" data-regen="0">Generate ${isMorning ? "Morning" : "Evening"} Digest</button>`
+                  : `<button type="button" class="btn btn-primary js-go-tab" data-tab="settings">Open Settings</button>`}
+                <button type="button" class="btn btn-secondary js-load-sample" data-slot="${slot}">Preview Sample</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          ${headerHtml}
+          ${rotationHtml}
+          ${renderSlotHistory(slot, selectedDate)}
+          ${renderReaderToolbar(article)}
+          ${errorHtml}
+          ${bodyHtml}
+        `;
+      }
+
+      function renderWordBank() {
+        const completedArticles = Object.values(state.articles).filter(a => a && a.completed && !a.isSample).length;
+        const totalQuizQ = state.quizHistory.reduce((acc, q) => acc + (q.total || 0), 0);
+        const totalQuizOk = state.quizHistory.reduce((acc, q) => acc + (q.score || 0), 0);
+        const avgQuiz = totalQuizQ ? `${Math.round((totalQuizOk / totalQuizQ) * 100)}%` : "—";
+        const q = ui.bankSearch.trim().toLowerCase();
+
+        let contentHtml = "";
+        if (ui.bankSubtab === "words") {
+          const filtered = state.vocab.filter(v =>
+            !q ||
+            v.word.toLowerCase().includes(q) ||
+            (v.meaning_en || "").toLowerCase().includes(q) ||
+            (v.meaning_hinglish || "").toLowerCase().includes(q)
+          );
+          contentHtml = filtered.length ? filtered.map(v => `
+            <div class="bank-item">
+              <div class="bank-item-head">
+                <div class="bank-item-title" style="color:var(--accent);font-family:var(--font-serif);font-size:18px;">${escapeHtml(v.word)}</div>
+                <button type="button" class="btn btn-ghost btn-sm js-remove-word" data-word="${escapeHtml(v.word)}" style="color:var(--danger);">Delete</button>
+              </div>
+              <div style="font-size:13.5px;margin-bottom:4px;"><strong>EN:</strong> ${escapeHtml(v.meaning_en)}</div>
+              <div style="font-size:13.5px;color:var(--text-secondary);margin-bottom:7px;"><strong>Hinglish:</strong> ${escapeHtml(v.meaning_hinglish)}</div>
+              <div style="font-size:13px;font-style:italic;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:7px;">
+                “${escapeHtml(v.usage_example)}”
+              </div>
+              <div class="bank-meta">
+                ${v.date ? `<span class="tag tag-neutral">${escapeHtml(formatDisplayDate(v.date))}</span>` : ""}
+                ${v.sourceTitle ? `<span>${escapeHtml(v.sourceTitle.slice(0, 60))}${v.sourceTitle.length > 60 ? "…" : ""}</span>` : ""}
+              </div>
+            </div>
+          `).join("") : `
+            <div class="card empty-state">
+              <h2>${state.vocab.length ? "No matching words" : "Your Word Bank is empty"}</h2>
+              <p>${state.vocab.length ? "Try a different search keyword." : "Tap or hover any underlined vocabulary word inside an article and hit “Save Word” to build your personal dictionary."}</p>
+            </div>
+          `;
+        } else if (ui.bankSubtab === "notes") {
+          const filtered = state.bookmarks.filter(b =>
+            !q ||
+            (b.heading || "").toLowerCase().includes(q) ||
+            (b.note || "").toLowerCase().includes(q) ||
+            (b.articleTitle || "").toLowerCase().includes(q)
+          );
+          contentHtml = filtered.length ? filtered.map(b => `
+            <div class="bank-item">
+              <div class="bank-item-head">
+                <div>
+                  <div class="bank-item-title">${escapeHtml(b.heading)}</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(b.articleTitle)}</div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm js-delete-bm" data-id="${escapeHtml(b.id)}" style="color:var(--danger);">Delete</button>
+              </div>
+              ${b.note ? `
+                <div style="margin:8px 0;padding:8px 11px;border-radius:7px;background:var(--warm-soft);font-size:13.5px;color:var(--text);">
+                  <strong>Note:</strong> ${escapeHtml(b.note)}
+                </div>
+              ` : ""}
+              <div style="font-size:13px;color:var(--text-secondary);font-family:var(--font-serif);margin-bottom:8px;">
+                ${escapeHtml(b.contentSnippet)}…
+              </div>
+              <div class="bank-meta">
+                <span class="tag tag-neutral">${b.slot === "morning" ? "Morning" : "Evening"} · ${escapeHtml(formatDisplayDate(b.date))}</span>
+                ${state.articles[b.articleId] ? `<button type="button" class="btn btn-secondary btn-sm js-jump-article" data-slot="${escapeHtml(b.slot)}" data-date="${escapeHtml(b.date)}">Open Article →</button>` : ""}
+              </div>
+            </div>
+          `).join("") : `
+            <div class="card empty-state">
+              <h2>${state.bookmarks.length ? "No matching bookmarks" : "No bookmarked sections yet"}</h2>
+              <p>${state.bookmarks.length ? "Try another search query." : "Click the bookmark icon on any section heading to save it with a 1-line personal note."}</p>
+            </div>
+          `;
+        } else {
+          contentHtml = state.quizHistory.length ? state.quizHistory.slice().reverse().map(qz => `
+            <div class="bank-item">
+              <div class="bank-item-head">
+                <div class="bank-item-title">${escapeHtml(qz.articleTitle)}</div>
+                <span class="tag ${qz.score / qz.total >= 0.75 ? "tag-success" : "tag-warm"}">${qz.score} / ${qz.total}</span>
+              </div>
+              <div class="bank-meta">
+                <span>${escapeHtml(formatDisplayDate(qz.date))}</span>
+              </div>
+            </div>
+          `).join("") : `
+            <div class="card empty-state">
+              <h2>No quiz scores recorded yet</h2>
+              <p>Complete an Evening Recall Quiz to track your weekly accuracy here.</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="slot-header">
+            <div class="slot-title-group">
+              <h1>Word Bank &amp; Notes</h1>
+              <p class="slot-subtitle">Saved words, bookmarks, and quiz scores.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">${recomputeStreakDisplay()}d</div>
+              <div class="stat-label">Daily Streak</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${completedArticles}</div>
+              <div class="stat-label">Reads Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${state.vocab.length}</div>
+              <div class="stat-label">Words Saved</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${avgQuiz}</div>
+              <div class="stat-label">Quiz Accuracy</div>
+            </div>
+          </div>
+
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab-btn ${ui.bankSubtab === "words" ? "active" : ""}" data-subtab="words">Saved Words (${state.vocab.length})</button>
+            <button type="button" class="subtab-btn ${ui.bankSubtab === "notes" ? "active" : ""}" data-subtab="notes">Bookmarks &amp; Notes (${state.bookmarks.length})</button>
+            <button type="button" class="subtab-btn ${ui.bankSubtab === "quizzes" ? "active" : ""}" data-subtab="quizzes">Quiz Log (${state.quizHistory.length})</button>
+          </div>
+
+          ${ui.bankSubtab !== "quizzes" ? `
+            <input type="search" class="search-input" id="bankSearchInput" value="${escapeHtml(ui.bankSearch)}" placeholder="Search ${ui.bankSubtab === "words" ? "words, English, or Hinglish meaning…" : "headings, notes, or article titles…"}" />
+          ` : ""}
+
+          ${contentHtml}
+        `;
+      }
+
+      function renderSettings() {
+        const hasKey = Boolean((state.settings.apiKey || "").trim());
+        const storageBytes = (() => {
+          try { return new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size; } catch { return 0; }
+        })();
+        const storageKB = (storageBytes / 1024).toFixed(1);
+
+        return `
+          <div class="slot-header">
+            <div class="slot-title-group">
+              <h1>Settings</h1>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:17px;">API Key</h2>
+            <div class="form-group">
+              <label class="form-label" for="apiKeyInput">Gemini API Key</label>
+              <div class="input-row">
+                <input type="password" id="apiKeyInput" class="text-input" value="${escapeHtml(state.settings.apiKey || "")}" placeholder="Paste your API key…" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn btn-secondary" id="toggleKeyVisBtn">Show</button>
+                <button type="button" class="btn btn-primary" id="saveKeyBtn">Save</button>
+              </div>
+              <span class="form-help">
+                ${hasKey ? `<strong style="color:var(--success);">Saved on this device.</strong>` : `Stored on this device only.`}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="modelSelect">Model</label>
+              <div class="input-row">
+                <select id="modelSelect" class="text-input" style="flex:1;">
+                  ${(() => {
+                    const current = state.settings.model || DEFAULT_GEMINI_MODEL;
+                    const list = Array.isArray(state.availableModels) && state.availableModels.length
+                      ? state.availableModels
+                      : (Array.isArray(ui.availableModels) && ui.availableModels.length
+                          ? ui.availableModels
+                          : DEFAULT_MODEL_OPTIONS);
+                    const hasCurrent = list.some(m => m.id === current);
+                    const finalList = hasCurrent ? list : [{ id: current, label: current }, ...list];
+                    return finalList.map(m =>
+                      `<option value="${escapeHtml(m.id)}" ${m.id === current ? "selected" : ""}>${escapeHtml(m.label)}</option>`
+                    ).join("");
+                  })()}
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="fetchModelsBtn" ${hasKey ? "" : "disabled"}>Fetch Models</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="morningSourceSelect">Morning News Source</label>
+              <select id="morningSourceSelect" class="text-input">
+                <option value="hn_free" ${(state.settings.morningSource || "hn_free") === "hn_free" ? "selected" : ""}>Hacker News</option>
+                <option value="grounding" ${state.settings.morningSource === "grounding" ? "selected" : ""}>Google Search Grounding</option>
+              </select>
+            </div>
+
+            <div class="settings-grid">
+              <button type="button" class="btn btn-secondary btn-sm" id="testKeyBtn" ${hasKey ? "" : "disabled"}>Test Connection</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearKeyBtn" ${hasKey ? "" : "disabled"}>Remove Key</button>
+            </div>
+            <div id="keyTestStatus" style="margin-top:10px;font-size:13px;"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:17px;">Preferences</h2>
+            <div class="form-group">
+              <label class="form-label" for="customFocusInput">Topics of Interest</label>
+              <input type="text" id="customFocusInput" class="text-input" value="${escapeHtml(state.settings.customFocus || "")}" placeholder="e.g., AI infra, distributed systems, C++ CP" />
+            </div>
+            <div class="settings-grid" style="align-items:center;justify-content:space-between;">
+              <div class="theme-swatches">
+                <button type="button" class="toolbar-btn js-theme-set ${state.settings.theme === "light" ? "active" : ""}" data-theme="light">Light</button>
+                <button type="button" class="toolbar-btn js-theme-set ${state.settings.theme === "sepia" ? "active" : ""}" data-theme="sepia">Sepia</button>
+                <button type="button" class="toolbar-btn js-theme-set ${state.settings.theme === "dark" ? "active" : ""}" data-theme="dark">Dark</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="saveFocusBtn">Save Preferences</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 10px;font-size:17px;">Backup &amp; Sync</h2>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-secondary);">
+              ${storageKB} KB · ${Object.keys(state.articles).length} articles · ${state.vocab.length} words · ${state.bookmarks.length} bookmarks
+            </p>
+            <label class="checkbox-row">
+              <input type="checkbox" id="includeKeyExport" />
+              <span>Include API key in export</span>
+            </label>
+            <div class="settings-grid">
+              <button type="button" class="btn btn-primary" id="exportJsonBtn">Export JSON</button>
+              <button type="button" class="btn btn-secondary" id="importJsonBtn">Import JSON</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 8px;font-size:17px;color:var(--danger);">Reset</h2>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-secondary);">
+              Delete all saved data and settings from this browser.
+            </p>
+            <button type="button" class="btn btn-danger btn-sm" id="resetAllDataBtn">Clear All Data</button>
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         Export / Import JSON Backup Workflow
+         ============================================================ */
+      function exportBackupJson() {
+        const includeKey = Boolean(document.getElementById("includeKeyExport")?.checked);
+        const clone = JSON.parse(JSON.stringify(state));
+        if (!includeKey) {
+          clone.settings.apiKey = "";
+        }
+        clone.exportedAt = new Date().toISOString();
+        clone.app = "o10-digest";
+        clone.version = 1;
+
+        const blob = new Blob([JSON.stringify(clone, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `backup_o10_digest_${getLocalDateStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(includeKey ? "Backup exported (with API key)." : "Backup exported (API key excluded).");
+      }
+
+      function importBackupJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const incoming = JSON.parse(String(reader.result || "{}"));
+            if (!incoming || typeof incoming !== "object" || (!incoming.articles && !incoming.vocab && !incoming.bookmarks)) {
+              throw new Error("File does not look like an O(10) Digest backup.");
+            }
+            const merge = confirm("OK = Merge backup with your current local data.\nCancel = Abort import.");
+            if (!merge) return;
+
+            // Merge articles (keep newer or missing)
+            if (incoming.articles && typeof incoming.articles === "object") {
+              Object.entries(incoming.articles).forEach(([k, art]) => {
+                if (!state.articles[k] || (art.createdAt || "") > (state.articles[k].createdAt || "")) {
+                  state.articles[k] = art;
+                }
+              });
+            }
+            // Merge vocab uniquely by lowercase word
+            if (Array.isArray(incoming.vocab)) {
+              const seen = new Set(state.vocab.map(v => v.word.toLowerCase()));
+              incoming.vocab.forEach(v => {
+                if (v && v.word && !seen.has(v.word.toLowerCase())) {
+                  state.vocab.push(v);
+                  seen.add(v.word.toLowerCase());
+                }
+              });
+            }
+            // Merge bookmarks uniquely by articleId + sectionIndex
+            if (Array.isArray(incoming.bookmarks)) {
+              const seenBm = new Set(state.bookmarks.map(b => `${b.articleId}:${b.sectionIndex}`));
+              incoming.bookmarks.forEach(b => {
+                const key = `${b.articleId}:${b.sectionIndex}`;
+                if (b && !seenBm.has(key)) {
+                  state.bookmarks.push(b);
+                  seenBm.add(key);
+                }
+              });
+            }
+            // Merge quizHistory
+            if (Array.isArray(incoming.quizHistory)) {
+              const seenQ = new Set(state.quizHistory.map(q => `${q.date}_${q.articleTitle}`));
+              incoming.quizHistory.forEach(q => {
+                const key = `${q.date}_${q.articleTitle}`;
+                if (q && !seenQ.has(key)) {
+                  state.quizHistory.push(q);
+                  seenQ.add(key);
+                }
+              });
+            }
+            // Merge feedbackLog
+            if (Array.isArray(incoming.feedbackLog)) {
+              const seenF = new Set(state.feedbackLog.map(f => `${f.date}_${f.slot}`));
+              incoming.feedbackLog.forEach(f => {
+                const key = `${f.date}_${f.slot}`;
+                if (f && !seenF.has(key)) {
+                  state.feedbackLog.push(f);
+                  seenF.add(key);
+                }
+              });
+            }
+            // Preserve streak if higher/newer
+            if (incoming.streak && (incoming.streak.lastCompletedDate || "") >= (state.streak.lastCompletedDate || "")) {
+              state.streak.lastCompletedDate = incoming.streak.lastCompletedDate || state.streak.lastCompletedDate;
+              state.streak.count = Math.max(state.streak.count || 0, incoming.streak.count || 0);
+              state.streak.history = { ...(incoming.streak.history || {}), ...(state.streak.history || {}) };
+            }
+            // Only overwrite API key if incoming has one and current is empty
+            if (incoming.settings) {
+              if (!state.settings.apiKey && incoming.settings.apiKey) {
+                state.settings.apiKey = incoming.settings.apiKey;
+              }
+              if (!state.settings.customFocus && incoming.settings.customFocus) {
+                state.settings.customFocus = incoming.settings.customFocus;
+              }
+            }
+            saveState();
+            updateStreakDisplay();
+            showToast("Backup imported and merged!");
+            render();
+          } catch (err) {
+            showToast(`Import failed: ${err.message}`);
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* ============================================================
+         Main Render & Event Wiring
+         ============================================================ */
+      function render() {
+        closeVocabPopup();
+        updateStreakDisplay();
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.tab === ui.activeTab);
+        });
+        document.body.classList.toggle("focus-mode", ui.focusMode && (ui.activeTab === "morning" || ui.activeTab === "evening"));
+
+        const main = document.getElementById("appMain");
+        if (ui.activeTab === "morning") {
+          main.innerHTML = renderMorningOrEvening("morning");
+        } else if (ui.activeTab === "evening") {
+          main.innerHTML = renderMorningOrEvening("evening");
+        } else if (ui.activeTab === "bank") {
+          main.innerHTML = renderWordBank();
+        } else {
+          main.innerHTML = renderSettings();
+        }
+
+        bindDynamicEvents();
+        syncTimerUI();
+        syncTTSUI();
+        updateScrollProgress();
+      }
+
+      function bindDynamicEvents() {
+        // Tab redirect links
+        document.querySelectorAll(".js-go-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ui.activeTab = btn.dataset.tab;
+            window.scrollTo({ top: 0 });
+            render();
+          });
+        });
+
+        // Generate / Regenerate
+        document.querySelectorAll(".js-generate").forEach(btn => {
+          btn.addEventListener("click", () => generateSlot(btn.dataset.slot, btn.dataset.regen === "1"));
+        });
+
+        // Offline sample preview
+        document.querySelectorAll(".js-load-sample").forEach(btn => {
+          btn.addEventListener("click", () => loadSampleArticle(btn.dataset.slot));
+        });
+
+        // History selector
+        document.querySelectorAll(".js-history-select").forEach(sel => {
+          sel.addEventListener("change", () => {
+            stopTTS();
+            if (sel.dataset.slot === "morning") ui.selectedMorningDate = sel.value;
+            else ui.selectedEveningDate = sel.value;
+            ui.showInlineQuiz = false;
+            render();
+          });
+        });
+
+        // Reader comfort controls
+        document.querySelectorAll(".js-font-dec").forEach(btn => {
+          btn.addEventListener("click", () => { applyFontSize(state.settings.fontSize - 1); render(); });
+        });
+        document.querySelectorAll(".js-font-inc").forEach(btn => {
+          btn.addEventListener("click", () => { applyFontSize(state.settings.fontSize + 1); render(); });
+        });
+        document.querySelectorAll(".js-theme-set").forEach(btn => {
+          btn.addEventListener("click", () => { applyTheme(btn.dataset.theme); render(); });
+        });
+        document.querySelectorAll(".js-timer-toggle").forEach(btn => btn.addEventListener("click", toggleTimer));
+        document.querySelectorAll(".js-timer-reset").forEach(btn => btn.addEventListener("click", () => { resetTimer(); showToast("Timer reset to 10:00"); }));
+        document.querySelectorAll(".js-focus-toggle").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ui.focusMode = !ui.focusMode;
+            render();
+            if (ui.focusMode) showToast("Focus Mode on — tap Exit Focus anytime.");
+          });
+        });
+
+        // TTS controls
+        document.querySelectorAll(".js-tts-toggle").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const artEl = document.getElementById("activeArticle");
+            const art = artEl ? state.articles[artEl.dataset.articleId] : null;
+            if (art) toggleTTS(art);
+          });
+        });
+        document.querySelectorAll(".js-tts-rate").forEach(btn => btn.addEventListener("click", cycleTTSRate));
+        document.querySelectorAll(".js-tts-stop").forEach(btn => btn.addEventListener("click", stopTTS));
+
+        // Copy punchline
+        document.querySelectorAll(".js-copy-punchline").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(btn.dataset.text || "");
+              showToast("Punchline copied!");
+            } catch {
+              showToast("Select and copy manually in this browser.");
+            }
+          });
+        });
+
+        // Bookmarks & 1-line notes
+        document.querySelectorAll(".js-bm-toggle").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = state.articles[btn.dataset.articleId];
+            if (art) toggleBookmark(art, Number(btn.dataset.idx));
+          });
+        });
+        document.querySelectorAll(".js-bm-remove").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = state.bookmarks.findIndex(b => b.articleId === btn.dataset.articleId && b.sectionIndex === Number(btn.dataset.idx));
+            if (idx >= 0) {
+              state.bookmarks.splice(idx, 1);
+              ui.openNoteKey = null;
+              saveState();
+              showToast("Bookmark removed.");
+              render();
+            }
+          });
+        });
+        document.querySelectorAll(".js-note-edit").forEach(btn => {
+          btn.addEventListener("click", () => { ui.openNoteKey = btn.dataset.key; render(); });
+        });
+        document.querySelectorAll(".js-note-save").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const artId = btn.dataset.articleId;
+            const sIdx = Number(btn.dataset.idx);
+            const input = document.querySelector(`.js-note-input[data-article-id="${CSS.escape(artId)}"][data-idx="${sIdx}"]`);
+            const bm = getBookmark(artId, sIdx);
+            if (bm && input) {
+              bm.note = input.value.trim();
+              ui.openNoteKey = null;
+              saveState();
+              showToast("Note saved!");
+              render();
+            }
+          });
+        });
+        document.querySelectorAll(".js-note-input").forEach(inp => {
+          inp.addEventListener("keydown", ev => {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              document.querySelector(`.js-note-save[data-article-id="${CSS.escape(inp.dataset.articleId)}"][data-idx="${inp.dataset.idx}"]`)?.click();
+            }
+          });
+        });
+
+        // Glossary save buttons
+        document.querySelectorAll(".js-glossary-save").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = state.articles[btn.dataset.articleId];
+            if (!art) return;
+            const vObj = (art.vocab_words || []).find(v => v.word.toLowerCase() === btn.dataset.word.toLowerCase());
+            if (!vObj) return;
+            toggleSaveWord(vObj, art);
+            render();
+          });
+        });
+
+        // Inline Vocab hover (desktop) + tap/click (all)
+        const artEl = document.getElementById("activeArticle");
+        if (artEl) {
+          const art = state.articles[artEl.dataset.articleId];
+          artEl.querySelectorAll(".vocab-term").forEach(termEl => {
+            const key = termEl.dataset.vocab;
+            const vObj = (art?.vocab_words || []).find(v => v.word.trim().toLowerCase() === key);
+            if (!vObj) return;
+            termEl.addEventListener("click", ev => {
+              ev.stopPropagation();
+              openVocabPopup(termEl, vObj, art, true);
+            });
+            termEl.addEventListener("keydown", ev => {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                openVocabPopup(termEl, vObj, art, true);
+              }
+            });
+            if (!isMobileViewport()) {
+              termEl.addEventListener("mouseenter", () => {
+                if (!ui.vocabPinned) openVocabPopup(termEl, vObj, art, false);
+              });
+            }
+          });
+        }
+
+        // 1-tap feedback buttons
+        document.querySelectorAll(".js-feedback").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = state.articles[btn.dataset.articleId];
+            if (!art) return;
+            const rating = btn.dataset.rating;
+            art.feedback = rating;
+            art.completed = true;
+            const existing = state.feedbackLog.find(f => f.date === art.date && f.slot === art.slot);
+            if (existing) existing.rating = rating;
+            else state.feedbackLog.push({ date: art.date, slot: art.slot, dayKey: art.dayKey || null, rating, createdAt: new Date().toISOString() });
+            if (!art.isSample) recordCompletionForStreak(art.slot);
+            saveState();
+            showToast(art.isSample ? `Sample rated "${rating}".` : `Marked done (${rating})! Future prompts calibrated.`);
+            render();
+          });
+        });
+
+        // Quiz buttons
+        document.querySelectorAll(".js-quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = state.articles[btn.dataset.articleId];
+            if (!art) return;
+            if (!art.quizState) art.quizState = { answers: {}, submitted: false, score: 0, skippedForDate: null };
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            if (art.quizState.answers[qi] !== undefined) return;
+            art.quizState.answers[qi] = oi;
+            const total = art.quiz_questions.length;
+            if (Object.keys(art.quizState.answers).length === total && !art.quizState.submitted) {
+              const score = art.quiz_questions.reduce((acc, q, i) => acc + (art.quizState.answers[i] === q.correct_index ? 1 : 0), 0);
+              art.quizState.score = score;
+              art.quizState.submitted = true;
+              state.quizHistory.push({
+                date: art.date,
+                articleTitle: art.title,
+                score,
+                total,
+                completedAt: new Date().toISOString()
+              });
+            }
+            saveState();
+            render();
+          });
+        });
+        document.querySelectorAll(".js-skip-gate").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = state.articles[btn.dataset.articleId];
+            if (!art) return;
+            if (!art.quizState) art.quizState = { answers: {}, submitted: false, score: 0, skippedForDate: null };
+            art.quizState.skippedForDate = ui.selectedEveningDate;
+            saveState();
+            showToast("Skipped for now — quiz stays in history.");
+            render();
+          });
+        });
+        document.querySelectorAll(".js-unlock-evening").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = state.articles[btn.dataset.articleId];
+            if (art && art.quizState) art.quizState.submitted = true;
+            saveState();
+            window.scrollTo({ top: 0 });
+            render();
+          });
+        });
+        document.querySelectorAll(".js-toggle-inline-quiz").forEach(btn => {
+          btn.addEventListener("click", () => { ui.showInlineQuiz = true; render(); });
+        });
+
+        // Word Bank & Notes events
+        document.querySelectorAll(".subtab-btn").forEach(btn => {
+          btn.addEventListener("click", () => { ui.bankSubtab = btn.dataset.subtab; render(); });
+        });
+        document.getElementById("bankSearchInput")?.addEventListener("input", ev => {
+          ui.bankSearch = ev.target.value;
+          const pos = ev.target.selectionStart;
+          render();
+          const newInp = document.getElementById("bankSearchInput");
+          if (newInp) {
+            newInp.focus();
+            newInp.setSelectionRange(pos, pos);
+          }
+        });
+        document.querySelectorAll(".js-remove-word").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.vocab = state.vocab.filter(v => v.word.toLowerCase() !== btn.dataset.word.toLowerCase());
+            saveState();
+            showToast("Word removed.");
+            render();
+          });
+        });
+        document.querySelectorAll(".js-delete-bm").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== btn.dataset.id);
+            saveState();
+            showToast("Bookmark deleted.");
+            render();
+          });
+        });
+        document.querySelectorAll(".js-jump-article").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const slot = btn.dataset.slot;
+            if (slot === "morning") ui.selectedMorningDate = btn.dataset.date;
+            else ui.selectedEveningDate = btn.dataset.date;
+            ui.activeTab = slot;
+            window.scrollTo({ top: 0 });
+            render();
+          });
+        });
+
+        // Settings events
+        document.getElementById("toggleKeyVisBtn")?.addEventListener("click", () => {
+          const inp = document.getElementById("apiKeyInput");
+          const btn = document.getElementById("toggleKeyVisBtn");
+          if (!inp || !btn) return;
+          const isPw = inp.type === "password";
+          inp.type = isPw ? "text" : "password";
+          btn.textContent = isPw ? "Hide" : "Show";
+        });
+        document.getElementById("saveKeyBtn")?.addEventListener("click", () => {
+          const inp = document.getElementById("apiKeyInput");
+          state.settings.apiKey = (inp?.value || "").trim();
+          saveState();
+          showToast(state.settings.apiKey ? "API key saved locally!" : "API key cleared.");
+          render();
+        });
+        document.getElementById("modelSelect")?.addEventListener("change", ev => {
+          state.settings.model = ev.target.value;
+          saveState();
+          showToast(`Model set to ${state.settings.model}`);
+        });
+        document.getElementById("morningSourceSelect")?.addEventListener("change", ev => {
+          state.settings.morningSource = ev.target.value;
+          saveState();
+          showToast(ev.target.value === "hn_free" ? "Source: Hacker News" : "Source: Google Search Grounding");
+        });
+        document.getElementById("clearKeyBtn")?.addEventListener("click", () => {
+          if (!confirm("Remove your saved Gemini API key from this browser?")) return;
+          state.settings.apiKey = "";
+          saveState();
+          showToast("API key removed.");
+          render();
+        });
+        document.getElementById("fetchModelsBtn")?.addEventListener("click", async () => {
+          const status = document.getElementById("keyTestStatus");
+          const key = (state.settings.apiKey || "").trim();
+          if (!key) return;
+          if (status) status.innerHTML = `<span style="color:var(--text-muted);">Fetching available models for your key…</span>`;
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+            if (!res.ok) {
+              let detail = `HTTP ${res.status}`;
+              try {
+                const ej = await res.json();
+                if (ej?.error?.message) detail = ej.error.message;
+              } catch {}
+              throw new Error(detail);
+            }
+            const data = await res.json();
+            const models = (data.models || [])
+              .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+              .map(m => {
+                const id = String(m.name || "").replace(/^models\//, "");
+                return { id, label: m.displayName ? `${id} — ${m.displayName}` : id };
+              })
+              .filter(m => m.id && /gemini/i.test(m.id))
+              .sort((a, b) => a.id.localeCompare(b.id));
+            if (!models.length) throw new Error("No Gemini generateContent models returned.");
+            ui.availableModels = models;
+            if (!models.some(m => m.id === state.settings.model)) {
+              const preferred = models.find(m => m.id === "gemini-3.5-flash-lite")
+                || models.find(m => /flash-lite/i.test(m.id))
+                || models.find(m => /flash/i.test(m.id))
+                || models[0];
+              state.settings.model = preferred.id;
+              saveState();
+            }
+            render();
+            const afterStatus = document.getElementById("keyTestStatus");
+            if (afterStatus) afterStatus.innerHTML = `<span style="color:var(--success);font-weight:600;">✓ Loaded ${models.length} models supported by your key.</span>`;
+          } catch (err) {
+            if (status) status.innerHTML = `<span style="color:var(--danger);font-weight:600;">✗ Could not fetch models: ${escapeHtml(err.message)}</span>`;
+          }
+        });
+        document.getElementById("testKeyBtn")?.addEventListener("click", async () => {
+          const status = document.getElementById("keyTestStatus");
+          const key = (state.settings.apiKey || "").trim();
+          if (!key) return;
+          const activeModel = state.settings.model || DEFAULT_GEMINI_MODEL;
+          if (status) status.innerHTML = `<span style="color:var(--text-muted);">Testing ${escapeHtml(activeModel)} connection…</span>`;
+          try {
+            const res = await callGeminiAPI({
+              contents: [{ parts: [{ text: "Reply with the exact word OK." }] }],
+              generationConfig: { maxOutputTokens: 128 }
+            }, key);
+            const txt = extractTextFromCandidate(res);
+            if (status) status.innerHTML = `<span style="color:var(--success);font-weight:600;">✓ Connected to ${escapeHtml(activeModel)}! (${escapeHtml(txt.slice(0, 24) || "OK")})</span>`;
+          } catch (err) {
+            if (status) status.innerHTML = `<span style="color:var(--danger);font-weight:600;">✗ ${escapeHtml(err.message)}</span>`;
+          }
+        });
+        document.getElementById("saveFocusBtn")?.addEventListener("click", () => {
+          const inp = document.getElementById("customFocusInput");
+          state.settings.customFocus = (inp?.value || "").trim();
+          saveState();
+          showToast("Preferences saved!");
+        });
+        document.getElementById("exportJsonBtn")?.addEventListener("click", exportBackupJson);
+        document.getElementById("importJsonBtn")?.addEventListener("click", () => {
+          document.getElementById("importFileInput")?.click();
+        });
+        document.getElementById("resetAllDataBtn")?.addEventListener("click", () => {
+          if (!confirm("This deletes ALL saved articles, vocabulary, bookmarks, streaks, and your API key from this browser. Continue?")) return;
+          stopTTS();
+          resetTimer();
+          localStorage.removeItem(STORAGE_KEY);
+          const fresh = createDefaultState();
+          Object.assign(state, fresh);
+          applyTheme("light");
+          applyFontSize(18);
+          showToast("All local data cleared.");
+          render();
+        });
+      }
+
+      /* ============================================================
+         Global Scroll, Navigation & Dismiss Listeners
+         ============================================================ */
+      function updateScrollProgress() {
+        const bar = document.getElementById("scrollProgress");
+        if (!bar) return;
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop;
+        const scrollable = Math.max(0, doc.scrollHeight - window.innerHeight);
+        const pct = scrollable > 0 ? Math.min(100, (scrollTop / scrollable) * 100) : 0;
+        bar.style.width = `${pct}%`;
+      }
+
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      window.addEventListener("resize", () => { if (ui.vocabPinned) closeVocabPopup(); });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ui.activeTab = btn.dataset.tab;
+          ui.focusMode = false;
+          window.scrollTo({ top: 0 });
+          render();
+        });
+      });
+
+      document.getElementById("headerThemeBtn")?.addEventListener("click", cycleTheme);
+      document.getElementById("focusExitBtn")?.addEventListener("click", () => {
+        ui.focusMode = false;
+        render();
+      });
+      document.getElementById("vocabBackdrop")?.addEventListener("click", closeVocabPopup);
+
+      document.addEventListener("click", ev => {
+        const pop = document.getElementById("vocabPopover");
+        if (!pop || !pop.classList.contains("open")) return;
+        if (pop.contains(ev.target) || ev.target.closest(".vocab-term")) return;
+        closeVocabPopup();
+      });
+      document.addEventListener("keydown", ev => {
+        if (ev.key === "Escape") {
+          if (document.getElementById("vocabPopover")?.classList.contains("open")) {
+            closeVocabPopup();
+          } else if (ui.focusMode) {
+            ui.focusMode = false;
+            render();
+          }
+        }
+      });
+
+      document.getElementById("importFileInput")?.addEventListener("change", ev => {
+        const file = ev.target.files?.[0];
+        if (file) importBackupJson(file);
+        ev.target.value = "";
+      });
+
+      /* ============================================================
+         Boot
+         ============================================================ */
+      applyTheme(state.settings.theme);
+      applyFontSize(state.settings.fontSize);
+      render();
+    })();
+  </script>
+</body>
+</html>
